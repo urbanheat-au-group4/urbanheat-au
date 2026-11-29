@@ -1,4 +1,4 @@
-// UHA-112: switches between the Overview, Historical and Compare views.
+// Switch between dashboard views and retain the selected locations.
 (function () {
   'use strict';
   var TABS = window.UrbanHeatState.TABS;
