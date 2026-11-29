@@ -21,7 +21,7 @@
   width: 100%;
   height: auto;
   margin-top: 8px;
-  color: #14232e;
+  color: #d2e1ed;
 }
 #seasons-chart text { fill: currentColor; font-family: inherit; }
 #seasons-chart[hidden] { display: none; }
