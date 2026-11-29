@@ -16,6 +16,7 @@ ASSETS = (
     "national_annotations.js", "national.js", "intro-states.js", "intro.js",
     "intro-tiles.js", "history.js", "seasons.js", "compare_core.js", "compare.js",
     "dashboard_state.js", "dashboard_metrics.js", "dashboard_data.js", "dashboard_tabs.js",
+    "daily.js",
     "logo.png", "BG.jpg", "australia_states.geojson", *EXPORTS.values(),
 )
 
@@ -48,6 +49,9 @@ def build(climate_dir=None):
             target.write_text(source.read_text().replace("/static/", "./"))
         else:
             shutil.copyfile(source, target)
+    daily = (climate_dir if climate_dir is not None else ROOT / "static") / "daily"
+    if daily.is_dir():
+        shutil.copytree(daily, OUT / "static" / "daily")
     html = (ROOT / "static/national.html").read_text()
     html = html.replace('"/static/', '"./static/').replace('href="/"', 'href="./"')
     (OUT / "index.html").write_text(html)
