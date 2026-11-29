@@ -19,6 +19,8 @@
   const legend = document.getElementById('daily-legend');
   const rangeButtons = document.querySelectorAll('[data-daily-range]');
   const colours = [['#ff956f', '#68c7f1'], ['#f2c879', '#8fe3da']];
+  const rangeStarts = {month: '2025-12-01', year: '2025-01-01', all: '2015-01-01'};
+  const rangeEnd = '2025-12-31';
   let plot = null;
   let cursor = null;
   let baselineMissing = false;
@@ -158,8 +160,8 @@
     const previous = rows.findIndex(row => row[0] === day.value);
     inspect(previous < 0 ? 0 : previous);
     for (const button of rangeButtons) {
-      const first = {month:'2025-12-01',year:'2025-01-01',all:'2015-01-01'}[button.dataset.dailyRange];
-      button.setAttribute('aria-pressed', String(start.value === first && end.value === '2025-12-31'));
+      const first = rangeStarts[button.dataset.dailyRange];
+      button.setAttribute('aria-pressed', String(start.value === first && end.value === rangeEnd));
     }
     disclosure.hidden = false;
   }
@@ -183,8 +185,8 @@
   }
 
   async function refresh() {
-    if (dashboard.getTab() !== 'historical') return;
     const token = ++request;
+    if (dashboard.getTab() !== 'historical') return;
     const selection = dashboard.getState();
     datasets = [];
     visible = [];
@@ -217,16 +219,21 @@
       if (token === request) status.textContent = 'Daily data is unavailable for this location. Local users can generate it with python3 daily_export.py.';
     }
   }
-  start.addEventListener('change', () => { draw(); showTable(); });
-  end.addEventListener('change', () => { draw(); showTable(); });
+  function redraw() {
+    draw();
+    showTable();
+  }
+
+  start.addEventListener('change', redraw);
+  end.addEventListener('change', redraw);
   baseline.addEventListener('change', refresh);
   disclosure.addEventListener('toggle', showTable);
   day.addEventListener('change', () => inspect(visible[0]?.rows.findIndex(row => row[0] === day.value)));
   for (const button of rangeButtons) {
     button.addEventListener('click', () => {
-      start.value = {month:'2025-12-01',year:'2025-01-01',all:'2015-01-01'}[button.dataset.dailyRange];
-      end.value = '2025-12-31';
-      draw(); showTable();
+      start.value = rangeStarts[button.dataset.dailyRange];
+      end.value = rangeEnd;
+      redraw();
     });
   }
   chart.addEventListener('pointermove', event => {
@@ -243,7 +250,7 @@
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (dashboard.getTab() === 'historical' && datasets.length) { draw(); showTable(); }
+      if (dashboard.getTab() === 'historical' && datasets.length) redraw();
     }, 120);
   });
   window.addEventListener('urbanheat:selection', refresh);
