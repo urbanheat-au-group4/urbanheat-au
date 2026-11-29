@@ -36,7 +36,7 @@ def run_script(name):
 
 
 def prepare():
-    """Only use saved, checked weather readings. Do not invent missing data."""
+    """Validate saved data and build the dashboard exports."""
     try:
         locations = load_catalogue(ROOT / "locations.json", "australia_historical")
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -61,7 +61,7 @@ def prepare():
         )
         return False
 
-    # A file may exist but contain missing days or incorrect values.
+    # Check file contents as well as file existence.
     if not run_script("national_coverage.py"):
         print("The saved weather data is incomplete. Check data/national/coverage.json.",
               file=sys.stderr)
