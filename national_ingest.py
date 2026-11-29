@@ -1,4 +1,4 @@
-"""Resumable per-location historical ingestion, isolated from the dashboard.
+"""Download historical weather data and resume interrupted downloads.
 
 Run: python3 national_ingest.py --group australia_historical --out data/national
 Default behaviour preserves verified snapshots and retries only missing/invalid ones.
@@ -9,7 +9,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 from datetime import timedelta
 import sys
@@ -23,15 +22,15 @@ STATE_TIMEZONES = {"VIC": "Australia/Melbourne", "NSW": "Australia/Sydney",
                    "ACT": "Australia/Sydney", "QLD": "Australia/Brisbane",
                    "WA": "Australia/Perth", "SA": "Australia/Adelaide",
                    "TAS": "Australia/Hobart", "NT": "Australia/Darwin"}
+GROUP_DEFAULT = "australia_historical"
 
 
 def location_timezone(place):
     return STATE_TIMEZONES[place["state"]]
-GROUP_DEFAULT = "australia_historical"
 
 
 def atomic_json(path, payload):
-    """Persist one complete JSON object using the existing atomic writer."""
+    """Save JSON without leaving a partially written file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     hist.save_atomic(path, payload)
 
@@ -49,7 +48,7 @@ def signature(place):
 
 
 def valid_cached(path, place):
-    """Reject truncated, duplicated or poisoned snapshots before reusing them."""
+    """Check saved weather data before reusing it."""
     if not path.is_file():
         return False
     try:
@@ -96,23 +95,24 @@ def process(catalogue, directory, group=GROUP_DEFAULT, fetch=None, delay=8.0, sl
     directory = Path(directory)
     fetch = fetch or (lambda place: hist.fetch_one(place, timezone_name=location_timezone(place), attempts=1))
     results = []
-    last_request = None
+    requested = False
     throttled = False
     attempted = 0
     for place in places:
-        # IDs have been checked by the catalogue validator
+        # Location IDs are checked when the catalogue is loaded.
         path = directory / "locations" / (place["id"] + ".json")
         status = "cached"
         error = None
-        if not valid_cached(path, place) and throttled:
+        cached = valid_cached(path, place)
+        if not cached and throttled:
             status, error = "deferred", "Provider rate limit detected; resume in a later run"
-        elif not valid_cached(path, place) and attempted >= max_new:
+        elif not cached and attempted >= max_new:
             status, error = "deferred", "Per-run request cap reached"
-        elif not valid_cached(path, place):
+        elif not cached:
             attempted += 1
-            if last_request is not None and delay > 0:
+            if requested and delay > 0:
                 sleep(delay)
-            last_request = True
+            requested = True
             status = "updated"
             try:
                 validated = hist.validate(fetch(place), place, timezone_name=location_timezone(place))
