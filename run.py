@@ -68,7 +68,7 @@ def prepare():
               file=sys.stderr)
         return False
 
-    # The browser reads these three JSON files, not the raw daily snapshots.
+    # Build the summary and daily exports used by the browser.
     for name in EXPORT_SCRIPTS:
         if not run_script(name):
             return False
