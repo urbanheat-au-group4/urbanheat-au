@@ -1088,3 +1088,15 @@ svg :focus-visible {
   #location-card .monthly-heat-table summary { font-size: 12px; padding: 0; }
 }
 
+
+/* Keep the daily chart prominent and allow scrolling to the summary panels. */
+#daily-chart[hidden] { display: none; }
+.daily-temperatures input[type="date"] { max-width: 100%; }
+#daily-values table { width: 100%; }
+#daily-values td, #daily-values th { padding: 6px; text-align: left; }
+@media (min-width: 1101px) {
+  #panel-historical:not([hidden]) { grid-template-rows: auto auto auto; align-content: start; overflow: auto; }
+  #panel-historical .daily-temperatures { overflow: visible; }
+  #panel-historical .daily-temperatures .history-controls { display: flex; flex-wrap: wrap; max-width: none; gap: 12px; align-items: end; }
+  #daily-chart { max-height: 300px; }
+}
