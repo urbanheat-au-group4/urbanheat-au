@@ -61,9 +61,9 @@
     disclosure.hidden = true;
     visible = [];
     if (!datasets.length) return;
-    if (start.value > end.value) {
+    if (!start.value || !end.value || start.value > end.value) {
       status.textContent = 'Choose an end date on or after the start date.';
-      chart.hidden = true;
+      chart.setAttribute('hidden', '');
       return;
     }
     visible = datasets.map(data => {
@@ -74,10 +74,10 @@
     const values = visible.flatMap(series => series.rows.flatMap(row => row.slice(1))).filter(Number.isFinite);
     if (!rows.length || !values.length) {
       status.textContent = 'No daily temperatures in this date range.';
-      chart.hidden = true;
+      chart.setAttribute('hidden', '');
       return;
     }
-    chart.hidden = false;
+    chart.removeAttribute('hidden');
     const low = Math.floor(Math.min(...values) / 5) * 5;
     const high = Math.max(low + 5, Math.ceil(Math.max(...values) / 5) * 5);
     const x = i => 55 + 705 * i / Math.max(1, rows.length - 1);
@@ -105,7 +105,7 @@
         chart.append(svg('path', {d:path,fill:'none',stroke:column===1?'#b5441f':'#1b5f7c','stroke-width':1.5,'stroke-dasharray':seriesIndex?'5 4':'none'}));
       });
     });
-    status.textContent = visible.map(series => series.name).join(' vs ') + ' | ' + rows.length + ' daily values per series. Solid: selected location. Dashed: comparison baseline.';
+    status.textContent = visible.map(series => series.name).join(' vs ') + ' | ' + rows.length + ' days per series. Solid: selected location. Dashed: comparison baseline.';
     day.min = rows[0][0];
     day.max = rows[rows.length-1][0];
     inspect(0);
@@ -137,7 +137,7 @@
     datasets = [];
     visible = [];
     chart.replaceChildren();
-    chart.hidden = true;
+    chart.setAttribute('hidden', '');
     disclosure.hidden = true;
     table.replaceChildren();
     reading.textContent = '';
