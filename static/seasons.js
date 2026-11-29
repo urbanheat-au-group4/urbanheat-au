@@ -4,7 +4,7 @@
   var dashboard = window.UrbanHeatDashboard;
   var NS = 'http://www.w3.org/2000/svg';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var COLOURS = { max: '#b5441f', min: '#1b5f7c' };
+  var COLOURS = { max: '#ff956f', min: '#68c7f1' };
 
   var chart = document.getElementById('seasons-chart');
   if (!chart) { return; }
