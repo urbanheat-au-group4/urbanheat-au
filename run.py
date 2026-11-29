@@ -22,6 +22,7 @@ EXPORT_SCRIPTS = (
     "national_export.py",
     "history_export.py",
     "seasonal_export.py",
+    "daily_export.py",
 )
 
 
