@@ -16,6 +16,12 @@
   let datasets = [];
   let visible = [];
   const cache = new Map();
+  const legend = document.getElementById('daily-legend');
+  const rangeButtons = document.querySelectorAll('[data-daily-range]');
+  const colours = ['#ff956f', '#68c7f1'];
+  let plot = null;
+  let cursor = null;
+  let baselineMissing = false;
 
   function svg(tag, attrs, label) {
     const node = document.createElementNS(ns, tag);
@@ -47,6 +53,15 @@
     const row = visible[0].rows[index];
     if (!row) return;
     day.value = row[0];
+    if (cursor && plot) {
+      cursor.replaceChildren(svg('line', {x1:plot.x(index),x2:plot.x(index),y1:plot.top,y2:plot.bottom,stroke:'#c2d2df','stroke-dasharray':'3 4',opacity:0.8}));
+      visible.forEach((series, i) => {
+        const values = series.byDate.get(row[0]) || [];
+        [1, 2].forEach(column => {
+          if (Number.isFinite(values[column])) cursor.append(svg('circle', {cx:plot.x(index),cy:plot.y(values[column]),r:4,fill:i?'#101e2b':colours[column-1],stroke:colours[column-1],'stroke-width':2}));
+        });
+      });
+    }
     const lines = visible.map(series => {
       const values = series.byDate.get(row[0]) || [];
       return series.name + ': high ' + format(values[1]) + ', low ' + format(values[2]);
@@ -78,20 +93,37 @@
       return;
     }
     chart.removeAttribute('hidden');
+    // Match the viewBox to the rendered chart so it uses the full panel width.
+    const width = Math.max(280, Math.round(chart.clientWidth));
+    const height = Math.max(250, Math.round(chart.clientHeight));
+    chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    const left = width < 450 ? 43 : 62;
+    const right = width - 18;
+    const top = 28;
+    const bottom = height - 47;
     const low = Math.floor(Math.min(...values) / 5) * 5;
     const high = Math.max(low + 5, Math.ceil(Math.max(...values) / 5) * 5);
-    const x = i => 55 + 705 * i / Math.max(1, rows.length - 1);
-    const y = value => 20 + 250 * (high - value) / (high - low);
-    for (let t = low; t <= high; t += 5) {
-      chart.append(svg('line', {x1:55,x2:760,y1:y(t),y2:y(t),stroke:'#c3d2d8'}));
-      chart.append(svg('text', {x:45,y:y(t)+4,'text-anchor':'end','font-size':12,fill:'currentColor'}, t + '°'));
+    const step = (high - low) > 55 ? 10 : 5;
+    const x = i => rows.length === 1 ? (left + right) / 2 : left + (right - left) * i / (rows.length - 1);
+    const y = value => top + (bottom - top) * (high - value) / (high - low);
+    plot = {x, y, left, right, top, bottom};
+    chart.append(svg('text', {x:left,y:16,fill:'#d2e1ed','font-size':12,'font-weight':600}, 'Temperature (°C)'));
+    for (let t = low; t <= high; t += step) {
+      chart.append(svg('line', {x1:left,x2:right,y1:y(t),y2:y(t),stroke:t===0?'#8399ac':'#344a5c','stroke-width':1}));
+      chart.append(svg('text', {x:left-9,y:y(t)+4,'text-anchor':'end','font-size':12,fill:'#d2e1ed'}, t));
     }
-    for (let i = 0; i <= 4; i++) {
-      const index = Math.round((rows.length - 1) * i / 4);
-      if (i && index === Math.round((rows.length - 1) * (i - 1) / 4)) continue;
-      chart.append(svg('text', {x:x(index),y:292,'text-anchor':i===0?'start':i===4?'end':'middle','font-size':12,fill:'currentColor'}, rows[index][0]));
+    chart.append(svg('path', {d:`M${left} ${top}V${bottom}H${right}`,fill:'none',stroke:'#8399ac','stroke-width':1}));
+    const ticks = Math.min(rows.length, Math.max(2, Math.floor((right-left)/110)+1));
+    const shortDate = new Intl.DateTimeFormat('en-AU', {day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+    for (let i = 0; i < ticks; i++) {
+      const index = ticks === 1 ? 0 : Math.round((rows.length-1)*i/(ticks-1));
+      const px = x(index);
+      chart.append(svg('line', {x1:px,x2:px,y1:top,y2:bottom,stroke:'#344a5c','stroke-dasharray':'2 5'}));
+      chart.append(svg('line', {x1:px,x2:px,y1:bottom,y2:bottom+5,stroke:'#8399ac'}));
+      chart.append(svg('text', {x:px,y:bottom+19,'text-anchor':ticks===1?'middle':i===0?'start':i===ticks-1?'end':'middle','font-size':11,fill:'#d2e1ed'}, shortDate.format(new Date(rows[index][0]+'T00:00:00Z'))));
     }
-    // Draw every daily value; missing readings break the line.
+    chart.append(svg('text', {x:(left+right)/2,y:height-7,'text-anchor':'middle','font-size':12,fill:'#d2e1ed','font-weight':600}, 'Date'));
+    // Each path contains every original value. Missing readings break the line.
     visible.forEach((series, seriesIndex) => {
       [1, 2].forEach(column => {
         let path = '', drawing = false;
@@ -100,15 +132,32 @@
           if (!Number.isFinite(value)) { drawing = false; return; }
           path += (drawing ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(value).toFixed(2) + ' ';
           drawing = true;
-          if (rows.length <= 31) chart.append(svg('circle', {cx:x(i),cy:y(value),r:2,fill:column===1?'#b5441f':'#1b5f7c'}));
+          if (rows.length <= 31) chart.append(svg('circle', {cx:x(i),cy:y(value),r:2.5,fill:colours[column-1]}));
         });
-        chart.append(svg('path', {d:path,fill:'none',stroke:column===1?'#b5441f':'#1b5f7c','stroke-width':1.5,'stroke-dasharray':seriesIndex?'5 4':'none'}));
+        chart.append(svg('path', {d:path,fill:'none',stroke:colours[column-1],'stroke-width':rows.length>1000?1:1.8,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':seriesIndex?'6 5':'none'}));
       });
     });
-    status.textContent = visible.map(series => series.name).join(' vs ') + ' | ' + rows.length + ' days per series. Solid: selected location. Dashed: comparison baseline.';
+    cursor = svg('g', {'pointer-events':'none'});
+    chart.append(cursor);
+    const oldBaseline = legend.querySelector('[data-baseline-key]');
+    if (oldBaseline) oldBaseline.remove();
+    if (visible.length > 1) {
+      const key = document.createElement('span');
+      key.dataset.baselineKey = '';
+      const swatch = document.createElement('i');
+      swatch.className = 'daily-swatch dashed';
+      key.append(swatch, document.createTextNode(visible[1].name + ' (baseline)'));
+      legend.append(key);
+    }
+    status.textContent = visible.map(series => series.name).join(' vs ') + ' · ' + rows.length + ' days · ERA5 modelled estimates' + (baselineMissing ? ' · Baseline data unavailable' : '');
     day.min = rows[0][0];
     day.max = rows[rows.length-1][0];
-    inspect(0);
+    const previous = rows.findIndex(row => row[0] === day.value);
+    inspect(previous < 0 ? 0 : previous);
+    for (const button of rangeButtons) {
+      const first = {month:'2025-12-01',year:'2025-01-01',all:'2015-01-01'}[button.dataset.dailyRange];
+      button.setAttribute('aria-pressed', String(start.value === first && end.value === '2025-12-31'));
+    }
     disclosure.hidden = false;
   }
 
@@ -136,6 +185,10 @@
     const selection = dashboard.getState();
     datasets = [];
     visible = [];
+    baselineMissing = false;
+    plot = null;
+    cursor = null;
+    legend.querySelector('[data-baseline-key]')?.remove();
     chart.replaceChildren();
     chart.setAttribute('hidden', '');
     disclosure.hidden = true;
@@ -154,8 +207,8 @@
       }
       if (token !== request) return;
       datasets = comparison ? [primary, comparison] : [primary];
+      baselineMissing = !!(baseline.checked && selection.baselineId && !comparison);
       draw();
-      if (baseline.checked && selection.baselineId && !comparison) status.textContent += ' Baseline daily data unavailable.';
       showTable();
     } catch (_) {
       if (token === request) status.textContent = 'Daily data is unavailable for this location. Local users can generate it with python3 daily_export.py.';
@@ -166,11 +219,29 @@
   baseline.addEventListener('change', refresh);
   disclosure.addEventListener('toggle', showTable);
   day.addEventListener('change', () => inspect(visible[0]?.rows.findIndex(row => row[0] === day.value)));
+  for (const button of rangeButtons) {
+    button.addEventListener('click', () => {
+      start.value = {month:'2025-12-01',year:'2025-01-01',all:'2015-01-01'}[button.dataset.dailyRange];
+      end.value = '2025-12-31';
+      draw(); showTable();
+    });
+  }
   chart.addEventListener('pointermove', event => {
-    if (!visible.length) return;
-    const box = chart.getBoundingClientRect();
-    const index = Math.round(((event.clientX - box.left) / box.width * 800 - 55) / 705 * (visible[0].rows.length - 1));
+    if (!visible.length || !plot) return;
+    const matrix = chart.getScreenCTM();
+    if (!matrix) return;
+    const point = chart.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    const local = point.matrixTransform(matrix.inverse());
+    const index = Math.round((local.x - plot.left) / (plot.right - plot.left) * (visible[0].rows.length - 1));
     inspect(Math.max(0, Math.min(visible[0].rows.length - 1, index)));
+  });
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (dashboard.getTab() === 'historical' && datasets.length) { draw(); showTable(); }
+    }, 120);
   });
   window.addEventListener('urbanheat:selection', refresh);
 })();
