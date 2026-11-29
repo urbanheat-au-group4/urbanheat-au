@@ -120,7 +120,7 @@
 <div class="daily-chart-header"><div class="daily-legend" id="daily-legend" aria-label="Chart legend"><span><i class="daily-swatch high"></i>Daily maximum</span><span><i class="daily-swatch low"></i>Daily minimum</span></div><div class="daily-range-buttons" aria-label="Date range shortcuts"><button type="button" data-daily-range="month">Dec 2025</button><button type="button" data-daily-range="year">2025</button><button type="button" data-daily-range="all">2015–2025</button></div></div>
 <div class="daily-plot"><svg id="daily-chart" role="img" aria-label="Daily maximum and minimum temperatures in degrees Celsius" hidden></svg></div>
 <div class="daily-inspector"><div><label for="daily-day">Inspect a date</label><input id="daily-day" type="date"></div><p id="daily-reading"></p></div>
-<details hidden><summary>View exact daily values</summary><div id="daily-values"></div></details>
+<details hidden><summary>View exact daily values</summary><div id="daily-values" role="region" aria-label="Exact daily temperature values" tabindex="0"></div></details>
 </section>
 <section class="panel historical-monthly" aria-labelledby="historical-monthly-title">
 <h2 id="historical-monthly-title">Monthly daytime highs</h2>
@@ -160,7 +160,7 @@
     <p id="seasons-source" class="seasons-source"></p>
   </details>
 </section>
-<section class="panel historical-quick" aria-labelledby="historical-quick-title">
+<section class="panel historical-quick" aria-labelledby="historical-quick-title" tabindex="0">
 <h2 id="historical-quick-title">Baseline summary</h2>
 <p id="historical-quick-status" role="status"></p>
 <div id="historical-quick-table"></div>
