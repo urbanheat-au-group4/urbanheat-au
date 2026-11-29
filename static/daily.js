@@ -18,7 +18,7 @@
   const cache = new Map();
   const legend = document.getElementById('daily-legend');
   const rangeButtons = document.querySelectorAll('[data-daily-range]');
-  const colours = ['#ff956f', '#68c7f1'];
+  const colours = [['#ff956f', '#68c7f1'], ['#f2c879', '#8fe3da']];
   let plot = null;
   let cursor = null;
   let baselineMissing = false;
@@ -58,7 +58,7 @@
       visible.forEach((series, i) => {
         const values = series.byDate.get(row[0]) || [];
         [1, 2].forEach(column => {
-          if (Number.isFinite(values[column])) cursor.append(svg('circle', {cx:plot.x(index),cy:plot.y(values[column]),r:4,fill:i?'#101e2b':colours[column-1],stroke:colours[column-1],'stroke-width':2}));
+          if (Number.isFinite(values[column])) cursor.append(svg('circle', {cx:plot.x(index),cy:plot.y(values[column]),r:4,fill:i?'#101e2b':colours[i][column-1],stroke:colours[i][column-1],'stroke-width':2}));
         });
       });
     }
@@ -132,23 +132,26 @@
           if (!Number.isFinite(value)) { drawing = false; return; }
           path += (drawing ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(value).toFixed(2) + ' ';
           drawing = true;
-          if (rows.length <= 31) chart.append(svg('circle', {cx:x(i),cy:y(value),r:2.5,fill:colours[column-1]}));
+          if (rows.length <= 31) chart.append(svg('circle', {cx:x(i),cy:y(value),r:2.5,fill:colours[seriesIndex][column-1]}));
         });
-        chart.append(svg('path', {d:path,fill:'none',stroke:colours[column-1],'stroke-width':rows.length>1000?1:1.8,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':seriesIndex?'6 5':'none'}));
+        chart.append(svg('path', {d:path,fill:'none',stroke:colours[seriesIndex][column-1],'stroke-width':rows.length>1000?1:1.8,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':seriesIndex?'6 5':'none'}));
       });
     });
     cursor = svg('g', {'pointer-events':'none'});
     chart.append(cursor);
-    const oldBaseline = legend.querySelector('[data-baseline-key]');
-    if (oldBaseline) oldBaseline.remove();
-    if (visible.length > 1) {
-      const key = document.createElement('span');
-      key.dataset.baselineKey = '';
-      const swatch = document.createElement('i');
-      swatch.className = 'daily-swatch dashed';
-      key.append(swatch, document.createTextNode(visible[1].name + ' (baseline)'));
-      legend.append(key);
-    }
+    legend.replaceChildren();
+    visible.forEach((series, index) => {
+      ['Daily maximum', 'Daily minimum'].forEach((label, column) => {
+        const key = document.createElement('span');
+        if (index) key.dataset.baselineKey = '';
+        const swatch = document.createElement('i');
+        swatch.className = 'daily-swatch' + (index ? ' dashed' : '');
+        swatch.style.borderColor = colours[index][column];
+        swatch.setAttribute('aria-hidden', 'true');
+        key.append(swatch, document.createTextNode(series.name + ' · ' + label));
+        legend.append(key);
+      });
+    });
     status.textContent = visible.map(series => series.name).join(' vs ') + ' · ' + rows.length + ' days · ERA5 modelled estimates' + (baselineMissing ? ' · Baseline data unavailable' : '');
     day.min = rows[0][0];
     day.max = rows[rows.length-1][0];
@@ -188,7 +191,7 @@
     baselineMissing = false;
     plot = null;
     cursor = null;
-    legend.querySelector('[data-baseline-key]')?.remove();
+    legend.querySelectorAll('[data-baseline-key]').forEach(key => key.remove());
     chart.replaceChildren();
     chart.setAttribute('hidden', '');
     disclosure.hidden = true;
