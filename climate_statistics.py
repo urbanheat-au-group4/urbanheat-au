@@ -41,6 +41,9 @@ def summarise(days, cold_night_below=5):
         years[day.year].append(row)
         seasons[season(day)].append(row)
 
+    def average(values):
+        return round(sum(values) / len(values), 3) if values else None
+
     def stats(items, expected):
         values = {key: [row[key] for row in items if row.get(key) is not None] for key in FIELDS}
         maximum = values["temperature_2m_max"]
@@ -50,9 +53,9 @@ def summarise(days, cold_night_below=5):
             "expected_days": expected,
             "complete": len(items) == expected and all(len(values[f]) == expected for f in FIELDS),
             "coverage": {f: len(values[f]) for f in FIELDS},
-            "mean_temperature_c": round(sum(values[FIELDS[0]]) / len(values[FIELDS[0]]), 3) if values[FIELDS[0]] else None,
-            "average_max_c": round(sum(maximum) / len(maximum), 3) if maximum else None,
-            "average_min_c": round(sum(minimum) / len(minimum), 3) if minimum else None,
+            "mean_temperature_c": average(values["temperature_2m_mean"]),
+            "average_max_c": average(maximum),
+            "average_min_c": average(minimum),
             "days_at_least_30c": sum(v >= 30 for v in maximum),
             "days_at_least_35c": sum(v >= 35 for v in maximum),
             "nights_below_cold_threshold": sum(v < cold_night_below for v in minimum),
@@ -71,9 +74,7 @@ def summarise(days, cold_night_below=5):
         else:
             month = {"autumn": 3, "winter": 6, "spring": 9}[name]
             start = date(year, month, 1)
-            end = date(year + 1, 1, 1) if month == 9 else date(year, month + 3, 1)
-            if name == "spring":
-                end = date(year, 12, 1)
+            end = date(year, month + 3, 1)
         result_seasons[f"{year}-{name}"] = stats(items, (end - start).days)
     return {"years": result_years, "seasons": result_seasons,
             "cold_night_threshold_c": cold_night_below}
