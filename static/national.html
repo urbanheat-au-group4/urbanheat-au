@@ -108,7 +108,7 @@
 </div>
 <div role="tabpanel" id="panel-historical" aria-labelledby="tab-historical" tabindex="0" hidden>
 
-<section class="panel daily-temperatures" style="grid-column:1 / -1" aria-labelledby="daily-title">
+<section class="panel daily-temperatures" aria-labelledby="daily-title">
 <h2 id="daily-title">Daily temperature highs and lows</h2>
 <p>Every daily maximum and minimum from the ERA5 model, without averaging. Choose a date range to inspect heatwaves or view the full record.</p>
 <div class="history-controls">
@@ -117,11 +117,10 @@
 <div><label><input id="daily-baseline" type="checkbox"> Include comparison baseline</label></div>
 </div>
 <p id="daily-status" role="status">Choose a location to see its daily temperatures.</p>
-<p><span style="color:#b5441f">━ Daily high</span> &nbsp; <span style="color:#1b5f7c">━ Daily low</span></p>
-<svg id="daily-chart" viewBox="0 0 800 310" style="width:100%;height:auto" role="img" aria-label="Daily maximum and minimum temperatures in degrees Celsius" hidden></svg>
-<label for="daily-day">Inspect a date</label> <input id="daily-day" type="date">
-<p id="daily-reading"></p>
-<details hidden><summary>View exact daily values</summary><div id="daily-values" style="max-height:20rem;overflow:auto"></div></details>
+<div class="daily-chart-header"><div class="daily-legend" id="daily-legend" aria-label="Chart legend"><span><i class="daily-swatch high"></i>Daily maximum</span><span><i class="daily-swatch low"></i>Daily minimum</span></div><div class="daily-range-buttons" aria-label="Date range shortcuts"><button type="button" data-daily-range="month">Last month</button><button type="button" data-daily-range="year">2025</button><button type="button" data-daily-range="all">2015–2025</button></div></div>
+<div class="daily-plot"><svg id="daily-chart" role="img" aria-label="Daily maximum and minimum temperatures in degrees Celsius" hidden></svg></div>
+<div class="daily-inspector"><div><label for="daily-day">Inspect a date</label><input id="daily-day" type="date"></div><p id="daily-reading"></p></div>
+<details hidden><summary>View exact daily values</summary><div id="daily-values"></div></details>
 </section>
 <section class="panel historical-monthly" aria-labelledby="historical-monthly-title">
 <h2 id="historical-monthly-title">Monthly daytime highs</h2>
