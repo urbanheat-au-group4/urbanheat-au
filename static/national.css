@@ -1089,14 +1089,35 @@ svg :focus-visible {
 }
 
 
-/* Keep the daily chart prominent and allow scrolling to the summary panels. */
+/* Daily chart uses the dashboard palette instead of the map background. */
+.daily-temperatures { grid-column: 1 / -1; }
+#panel-historical .daily-temperatures h2 { font-size: 20px; margin: 0 0 8px; }
+.daily-temperatures > p { margin: 8px 0; }
+.daily-temperatures .history-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; max-width: none; }
+.daily-temperatures input[type="date"] { display: block; box-sizing: border-box; max-width: 100%; min-height: 36px; padding: 6px 10px; font: inherit; color: #edf5fc; background: #172b3a; border: 1px solid #577083; border-radius: 6px; color-scheme: dark; }
+.daily-temperatures input:focus-visible, .daily-range-buttons button:focus-visible { outline: 2px solid #9cdef2; outline-offset: 2px; }
+.daily-chart-header, .daily-legend, .daily-range-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.daily-chart-header { justify-content: space-between; margin: 16px 0 10px; }
+.daily-legend { color: #edf5fc; font-size: 13px; gap: 16px; }
+.daily-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.daily-swatch { width: 25px; border-top: 3px solid; }
+.daily-swatch.high { border-color: #ff956f; }
+.daily-swatch.low { border-color: #68c7f1; }
+.daily-swatch.dashed { border-color: #d0dce7; border-top-style: dashed; }
+.daily-range-buttons button { background: #203747; border: 1px solid #536b7d; color: #edf5fc; border-radius: 6px; padding: 7px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+.daily-range-buttons button[aria-pressed="true"] { background: #365b70; border-color: #9cdef2; }
+.daily-plot { background: #101e2b; border: 1px solid #40586b; border-radius: 9px; }
+#daily-chart { display: block; width: 100%; height: clamp(280px, 35vh, 390px); max-height: none; background: transparent; border: 0; border-radius: 0; color: #d2e1ed; font-family: inherit; }
 #daily-chart[hidden] { display: none; }
-.daily-temperatures input[type="date"] { max-width: 100%; }
-#daily-values table { width: 100%; }
-#daily-values td, #daily-values th { padding: 6px; text-align: left; }
+.daily-plot:has(#daily-chart[hidden]) { display: none; }
+.daily-inspector { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 12px 0; }
+#daily-reading { flex: 1; min-width: 200px; color: #edf5fc; font-variant-numeric: tabular-nums; margin: 0; }
+#daily-values { max-height: 20rem; overflow: auto; }
+#daily-values table { width: 100%; border-collapse: collapse; }
+#daily-values td, #daily-values th { padding: 8px; text-align: left; border-bottom: 1px solid #40586b; }
+#daily-values thead { position: sticky; top: 0; background: #172b3a; }
 @media (min-width: 1101px) {
   #panel-historical:not([hidden]) { grid-template-rows: auto auto auto; align-content: start; overflow: auto; }
-  #panel-historical .daily-temperatures { overflow: visible; }
+  #panel-historical .daily-temperatures { overflow: visible; padding: 16px 20px; }
   #panel-historical .daily-temperatures .history-controls { display: flex; flex-wrap: wrap; max-width: none; gap: 12px; align-items: end; }
-  #daily-chart { max-height: 300px; }
 }
