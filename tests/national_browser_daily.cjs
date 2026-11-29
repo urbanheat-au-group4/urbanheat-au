@@ -54,9 +54,11 @@ async function main() {
     assert.match(await page.locator('#daily-reading').innerText(),/2025-12-02/);
     await page.locator('.daily-temperatures details summary').click();
     const table = page.locator('#daily-values');
+    await page.waitForFunction(() => document.querySelectorAll('#daily-values tbody tr').length === 31);
+    assert.ok(await table.evaluate(el => el.scrollHeight > el.clientHeight), 'Daily table must have scrollable rows');
     await table.focus();
     assert.ok(await table.evaluate(el => document.activeElement === el));
-    await page.keyboard.press('ArrowDown');
+    await table.press('End');
     await page.waitForFunction(() => document.querySelector('#daily-values').scrollTop > 0);
     assert.deepEqual(errors,[]);
     console.log('PASS: daily chart axes, legends, responsive width, and exact date inspection (synthetic fixture)');
