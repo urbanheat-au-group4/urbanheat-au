@@ -1124,3 +1124,6 @@ svg :focus-visible {
 
 /* Use one chart palette across historical summaries and daily readings. */
 #monthly-heat-chart, #history-chart, #seasons-chart { background: #101e2b; border-color: #40586b; color: #d2e1ed; }
+
+/* Keyboard users must be able to focus and scroll chart data regions. */
+.historical-quick:focus-visible, #daily-values:focus-visible { outline: 2px solid #9cdef2; outline-offset: -3px; }
