@@ -1121,3 +1121,6 @@ svg :focus-visible {
   #panel-historical .daily-temperatures { overflow: visible; padding: 16px 20px; }
   #panel-historical .daily-temperatures .history-controls { display: flex; flex-wrap: wrap; max-width: none; gap: 12px; align-items: end; }
 }
+
+/* Use one chart palette across historical summaries and daily readings. */
+#monthly-heat-chart, #history-chart, #seasons-chart { background: #101e2b; border-color: #40586b; color: #d2e1ed; }
