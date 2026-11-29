@@ -1,5 +1,5 @@
-// Shared selection state for the future tabbed national dashboard.
-// No DOM, framework, network, or storage required. Node and browsers both work.
+// Shared state for location selection and dashboard tabs.
+// Kept independent of the DOM so the same logic can run in tests.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.UrbanHeatState = factory();
