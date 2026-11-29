@@ -293,25 +293,25 @@ function updateMonthlyHeat() {
     const temperature = low + i * height / 4;
     const y = bottom - i * (bottom - top) / 4;
     chart.append(element('line', {x1:left, x2:right, y1:y, y2:y,
-      stroke:'#8caabb', 'stroke-opacity':'0.4'}));
+      stroke:'#6b8594', 'stroke-opacity':'0.4'}));
     const number = element('text', {x:45, y:y+4, 'text-anchor':'end',
-      fill:'#254257', 'font-size':12});
+      fill:'#d2e1ed', 'font-size':12});
     number.textContent = temperature.toFixed(0) + '°';
     chart.append(number);
   }
   const line = element('polyline', {
     points:coordinates.map(p => p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '),
-    fill:'none',stroke:'#b94d31','stroke-width':3,'stroke-linejoin':'round'
+    fill:'none',stroke:'#ff956f','stroke-width':3,'stroke-linejoin':'round'
   });
   chart.append(line);
   coordinates.forEach((p, i) => {
-    const dot = element('circle', {cx:p.x,cy:p.y,r:4.5,fill:'#b94d31'});
+    const dot = element('circle', {cx:p.x,cy:p.y,r:4.5,fill:'#ff956f'});
     const title = element('title');
     title.textContent = MONTHS[i] + ': ' + months[i].toFixed(1) + ' °C';
     dot.append(title);
     chart.append(dot);
     const month = element('text', {x:p.x,y:225,'text-anchor':'middle',
-      fill:'#254257','font-size':12});
+      fill:'#d2e1ed','font-size':12});
     month.textContent = MONTHS[i];
     chart.append(month);
   });
