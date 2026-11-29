@@ -17,6 +17,7 @@
 <script src="/static/intro.js" defer></script>
 <script src="/static/intro-tiles.js" defer></script>
 <script src="/static/history.js" defer></script>
+<script src="/static/daily.js" defer></script>
 <script src="/static/seasons.js" defer></script>
 <script src="/static/compare_core.js" defer></script>
 <script src="/static/compare.js" defer></script>
@@ -107,12 +108,27 @@
 </div>
 <div role="tabpanel" id="panel-historical" aria-labelledby="tab-historical" tabindex="0" hidden>
 
+<section class="panel daily-temperatures" style="grid-column:1 / -1" aria-labelledby="daily-title">
+<h2 id="daily-title">Daily temperature highs and lows</h2>
+<p>Every daily maximum and minimum from the ERA5 model, without averaging. Choose a date range to inspect heatwaves or view the full record.</p>
+<div class="history-controls">
+<div><label for="daily-start">From</label><input id="daily-start" type="date" min="2015-01-01" max="2025-12-31" value="2025-01-01"></div>
+<div><label for="daily-end">To</label><input id="daily-end" type="date" min="2015-01-01" max="2025-12-31" value="2025-12-31"></div>
+<div><label><input id="daily-baseline" type="checkbox"> Include comparison baseline</label></div>
+</div>
+<p id="daily-status" role="status">Choose a location to see its daily temperatures.</p>
+<p><span style="color:#b5441f">━ Daily high</span> &nbsp; <span style="color:#1b5f7c">━ Daily low</span></p>
+<svg id="daily-chart" viewBox="0 0 800 310" style="width:100%;height:auto" role="img" aria-label="Daily maximum and minimum temperatures in degrees Celsius" hidden></svg>
+<label for="daily-day">Inspect a date</label> <input id="daily-day" type="date">
+<p id="daily-reading"></p>
+<details hidden><summary>View exact daily values</summary><div id="daily-values" style="max-height:20rem;overflow:auto"></div></details>
+</section>
 <section class="panel historical-monthly" aria-labelledby="historical-monthly-title">
 <h2 id="historical-monthly-title">Monthly daytime highs</h2>
 <div id="historical-monthly"></div>
 </section>
 <section class="panel history" id="history" aria-labelledby="history-title">
-<h2 id="history-title">Historical Trends</h2>
+<h2 id="history-title">Annual temperature summaries</h2>
 <p class="history-intro">See how yearly temperatures have varied at one location. Values are modelled estimates, not weather station readings.</p>
 <div class="history-controls">
 <div><label for="history-metric">Temperature measure</label>
