@@ -15,7 +15,6 @@ import national_coverage
 from location_catalogue import load_catalogue
 
 
-
 def heat_extremes(days):
     """Find the hottest days and typical daily highs for each month."""
     highs = []
@@ -61,6 +60,7 @@ def build(catalogue, data_dir):
     status = {item["id"]: item["status"] for item in report["locations"]}
     rows = []
     skipped = []
+    expected_years = hist.END.year - hist.START.year + 1
     for place in places:
         if status[place["id"]] != "complete":
             skipped.append(place["id"])
@@ -70,18 +70,21 @@ def build(catalogue, data_dir):
         summary = climate_statistics.summarise(snapshot["data"]["days"])
         years = summary["years"]
         complete_years = [value for value in years.values() if value["complete"]]
-        if len(complete_years) != hist.END.year - hist.START.year + 1:
+        if len(complete_years) != expected_years:
             skipped.append(place["id"])
             continue
+        def annual_average(field):
+            return round(sum(y[field] for y in complete_years) / len(complete_years), 3)
+
         extremes = heat_extremes(snapshot["data"]["days"])
         rows.append({
             **extremes,
             "id": place["id"], "name": place["name"], "state": place["state"],
-            "annual_mean_c": round(sum(y["mean_temperature_c"] for y in complete_years) / len(complete_years), 3),
-            "annual_average_max_c": round(sum(y["average_max_c"] for y in complete_years) / len(complete_years), 3),
-            "annual_average_min_c": round(sum(y["average_min_c"] for y in complete_years) / len(complete_years), 3),
-            "average_annual_rainfall_mm": round(sum(y["precipitation_mm"] for y in complete_years) / len(complete_years), 3),
-            "average_days_at_least_35c": round(sum(y["days_at_least_35c"] for y in complete_years) / len(complete_years), 3),
+            "annual_mean_c": annual_average("mean_temperature_c"),
+            "annual_average_max_c": annual_average("average_max_c"),
+            "annual_average_min_c": annual_average("average_min_c"),
+            "average_annual_rainfall_mm": annual_average("precipitation_mm"),
+            "average_days_at_least_35c": annual_average("days_at_least_35c"),
             "years": years, "seasons": summary["seasons"],
         })
     return {
