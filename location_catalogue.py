@@ -1,7 +1,4 @@
-"""Validate location metadata independently of dashboard rendering.
-
-The current dashboard intentionally stays on its existing six locations.
-Historical ingestion can select another location group with an environment variable.
+"""Load and validate location metadata for the dashboard and weather importer.
 """
 import json
 import math
@@ -14,7 +11,7 @@ GROUP_PATTERN = re.compile(r"^[a-z0-9]+(?:[_-][a-z0-9]+)*$")
 
 
 def validate_catalogue(data):
-    """Return validated location records, rejecting ambiguous identifiers."""
+    """Check location records for valid coordinates and unique identifiers."""
     entries = data.get("locations") if isinstance(data, dict) else data
     if not isinstance(entries, list) or not entries:
         raise ValueError("Catalogue must contain a nonempty locations list")

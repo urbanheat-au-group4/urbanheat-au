@@ -1,4 +1,4 @@
-// National climate map. The Melbourne dashboard has its own files.
+// Render the national climate map and its interactive controls.
 const svg = document.getElementById('national-map');
 const state = document.getElementById('state');
 const metric = document.getElementById('metric');
@@ -25,7 +25,7 @@ const STATES = {
   NT: 'Northern Territory'
 };
 
-// Words shown beside the colour scale, so the legend does not rely on colour alone.     ← ADD
+// Describe the colour scale in words for accessibility.
 const LEGEND_WORDS = {
   average_annual_rainfall_mm: ['Less rain', 'More rain'],
   average_days_at_least_35c: ['Fewer hot days', 'More hot days']

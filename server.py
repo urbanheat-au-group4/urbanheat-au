@@ -33,9 +33,10 @@ def refresh_weather():
                 cwd=ROOT, capture_output=True, text=True,
                 timeout=REFRESH_TIMEOUT_SECONDS, check=False,
             )
-            error = None if result.returncode == 0 else (
-                (result.stderr or result.stdout or "Weather ingestion failed").strip()[-400:]
-            )
+            error = None
+            if result.returncode != 0:
+                message = result.stderr or result.stdout or "Weather ingestion failed"
+                error = message.strip()[-400:]
         except (OSError, subprocess.TimeoutExpired) as exc:
             error = str(exc)
         with refresh_state_lock:
@@ -87,8 +88,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    # National views use saved historical data; no automatic forecast calls.
-    # The old refresh is opt-in for work still using legacy forecast data.
+    # Only refresh forecasts when legacy mode is enabled.
     legacy_refresh = os.getenv("URBANHEAT_LEGACY_REFRESH", "0") == "1"
     stop = threading.Event()
     if legacy_refresh:

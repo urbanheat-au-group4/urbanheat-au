@@ -26,7 +26,7 @@ def expected_dates(year):
 
 
 def evaluate_year(days, year):
-    """Count unique valid date buckets and usable measurements for a year."""
+    """Check daily data coverage and measurement validity for a year."""
     expected = set(expected_dates(year))
     seen = set()
     duplicates = 0
@@ -73,9 +73,9 @@ def evaluate_year(days, year):
                 invalid_values["temperature_order"] += 1
     missing_days = len(expected - seen)
     usable_days = len(seen)
-    status = ("complete" if not missing_days and not duplicates and not invalid_dates
-              and not any(missing.values()) and not any(invalid_values.values())
-              else "incomplete")
+    has_errors = (missing_days or duplicates or invalid_dates
+                  or any(missing.values()) or any(invalid_values.values()))
+    status = "incomplete" if has_errors else "complete"
     return {
         "year": year, "expected_days": len(expected), "retrieved_unique_days": usable_days,
         "missing_days": missing_days, "duplicate_days": duplicates,
