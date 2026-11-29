@@ -30,11 +30,8 @@ def export(catalogue=CATALOGUE, data_dir=Path("data/national"),
     for record in climate["locations"]:
         point = points[record["id"]]
         row = {name: record[name] for name in CLIMATE_FIELDS}
-        for name in EXTRA_FIELDS:
-            row[name] = record.get(name)
-
-        for name in ("x", "y", "latitude", "longitude"):
-            row[name] = point[name]
+        row.update({name: record.get(name) for name in EXTRA_FIELDS})
+        row.update({name: point[name] for name in ("x", "y", "latitude", "longitude")})
         rows.append(row)
 
     counts = Counter(row["state"] for row in rows)

@@ -1,8 +1,8 @@
 """Export seasonal climate figures for the Seasonal Comparison view.
 
-Run: py seasonal_export.py --data-dir data/national
+Run: python3 seasonal_export.py --data-dir data/national
 Uses the saved snapshots only. No network requests.
-A season-year only counts toward a typical value when EVERY day has a value
+A season-year only counts toward a typical value when every day has a value
 for that measure. Missing values are never treated as zero.
 """
 import argparse
@@ -22,9 +22,9 @@ SEASONS = (
     ("spring", "Spring", "September to November"),
 )
 MEASURES = (
-    ("max", "average_max_c", "temperature_2m_max"),
-    ("min", "average_min_c", "temperature_2m_min"),
-    ("precip", "precipitation_mm", "precipitation_sum"),
+    ("max", "average_max_c"),
+    ("min", "average_min_c"),
+    ("precip", "precipitation_mm"),
 )
 
 
@@ -44,7 +44,7 @@ def typical(values):
 
 
 def build_seasons(season_stats):
-    """Turn climate_statistics season rows into one entry per season."""
+    """Group yearly statistics by season and calculate typical values."""
     result = []
     for name, label, months in SEASONS:
         years = []
@@ -66,7 +66,7 @@ def build_seasons(season_stats):
             })
         years.sort(key=lambda y: y["season_year"])
         entry = {"season": name, "label": label, "months": months, "years": years}
-        for short, value_key, field in MEASURES:
+        for short, value_key in MEASURES:
             days_key = short + "_days"
             used = [y for y in years if y[days_key] == y["expected_days"]]
             entry[short + "_years"] = [y["season_year"] for y in used]
