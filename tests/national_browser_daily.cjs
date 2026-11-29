@@ -52,6 +52,12 @@ async function main() {
     await page.locator('#daily-day').fill('2025-12-02');
     await page.locator('#daily-day').dispatchEvent('change');
     assert.match(await page.locator('#daily-reading').innerText(),/2025-12-02/);
+    await page.locator('.daily-temperatures details summary').click();
+    const table = page.locator('#daily-values');
+    await table.focus();
+    assert.ok(await table.evaluate(el => document.activeElement === el));
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(() => document.querySelector('#daily-values').scrollTop > 0);
     assert.deepEqual(errors,[]);
     console.log('PASS: daily chart axes, legends, responsive width, and exact date inspection (synthetic fixture)');
   } finally {
