@@ -47,6 +47,20 @@ def signature(place):
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
 
+def snapshot_payload(place, data):
+    """Describe a validated snapshot using the shared historical data format."""
+    return {
+        "signature": signature(place),
+        "source": "Open-Meteo Historical Weather API",
+        "model": hist.MODEL,
+        "timezone": location_timezone(place),
+        "start_date": hist.START.isoformat(),
+        "end_date": hist.END.isoformat(),
+        "units": dict(zip(hist.FIELDS, hist.UNITS)),
+        "data": data,
+    }
+
+
 def valid_cached(path, place):
     """Check saved weather data before reusing it."""
     if not path.is_file():
@@ -116,15 +130,7 @@ def process(catalogue, directory, group=GROUP_DEFAULT, fetch=None, delay=8.0, sl
             status = "updated"
             try:
                 validated = hist.validate(fetch(place), place, timezone_name=location_timezone(place))
-                atomic_json(path, {
-                    "signature": signature(place),
-                    "source": "Open-Meteo Historical Weather API",
-                    "model": hist.MODEL, "timezone": location_timezone(place),
-                    "start_date": hist.START.isoformat(),
-                    "end_date": hist.END.isoformat(),
-                    "units": dict(zip(hist.FIELDS, hist.UNITS)),
-                    "data": validated,
-                })
+                atomic_json(path, snapshot_payload(place, validated))
             except (OSError, ValueError, RuntimeError, TypeError) as exc:
                 status, error = "failed", str(exc)
                 if "429" in str(exc) or "Too Many Requests" in str(exc):

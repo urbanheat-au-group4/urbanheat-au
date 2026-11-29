@@ -84,25 +84,17 @@ def process(catalogue=hist.CATALOGUE, directory=Path("data/national"),
             try:
                 checked = hist.validate(
                     payload, place, timezone_name=ingest.location_timezone(place))
-                ingest.atomic_json(directory / "locations" / (place["id"] + ".json"), {
-                    "signature": ingest.signature(place),
-                    "source": "Open-Meteo Historical Weather API",
-                    "model": hist.MODEL, "timezone": ingest.location_timezone(place),
-                    "start_date": hist.START.isoformat(),
-                    "end_date": hist.END.isoformat(),
-                    "units": dict(zip(hist.FIELDS, hist.UNITS)),
-                    "data": checked,
-                })
+                ingest.atomic_json(directory / "locations" / (place["id"] + ".json"),
+                                   ingest.snapshot_payload(place, checked))
                 print(f'{place["id"]}: saved', flush=True)
             except (ValueError, TypeError, OSError, KeyError) as exc:
                 failed.append(place["id"])
                 print(f'{place["id"]}: invalid ({exc})', flush=True)
 
     # Check the disk again, not just API response counts: a later run can resume.
-    completed = sum(ingest.valid_cached(
-        directory / "locations" / (p["id"] + ".json"), p) for p in places)
     missing = [p["id"] for p in places if not ingest.valid_cached(
         directory / "locations" / (p["id"] + ".json"), p)]
+    completed = len(places) - len(missing)
     result = {
         "expected": len(places), "completed": completed,
         "failed": failed, "missing": missing,

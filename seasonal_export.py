@@ -7,7 +7,6 @@ for that measure. Missing values are never treated as zero.
 """
 import argparse
 import json
-from datetime import date, timedelta
 from pathlib import Path
 
 import climate_statistics
@@ -28,17 +27,6 @@ MEASURES = (
 )
 
 
-def season_period(name, year):
-    """First and last day of a season. Summer 2016 runs Dec 2015 to Feb 2016."""
-    if name == "summer":
-        return date(year - 1, 12, 1), date(year, 3, 1) - timedelta(days=1)
-    start = {"autumn": date(year, 3, 1), "winter": date(year, 6, 1),
-             "spring": date(year, 9, 1)}[name]
-    end = {"autumn": date(year, 6, 1), "winter": date(year, 9, 1),
-           "spring": date(year, 12, 1)}[name] - timedelta(days=1)
-    return start, end
-
-
 def typical(values):
     return round(sum(values) / len(values), 2) if values else None
 
@@ -52,7 +40,7 @@ def build_seasons(season_stats):
             year_text, season_name = key.split("-")
             if season_name != name:
                 continue
-            start, end = season_period(name, int(year_text))
+            start, end = climate_statistics.season_period(name, int(year_text))
             years.append({
                 "season_year": int(year_text),
                 "period": start.isoformat() + " to " + end.isoformat(),

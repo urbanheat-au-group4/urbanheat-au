@@ -68,6 +68,7 @@ jobs:
           npm run test:regression
           npm run test:cross-state
           npm run test:charts
+          node tests/national_browser_daily.cjs
           npm run test:a11y
       - name: Test packaged Pages build with real climate data
         run: |
