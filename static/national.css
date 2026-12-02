@@ -1006,7 +1006,7 @@ svg :focus-visible {
   #panel-historical .seasons-legend { gap: 4px 10px; margin: 4px 0; font-size: 11px; }
   #panel-historical details { margin: 4px 0; }
   #panel-historical details > summary { padding: 2px 0; font-size: 12px; }
-  #panel-overview > .intro { display: none; }
+  #panel-overview > .intro { display: block; grid-column: 1 / -1; grid-row: 1; }
   #panel-overview > .layout { display: contents; }
   #panel-overview > .layout > .map-panel {
     grid-column: 1; grid-row: 1 / span 2; margin: 0; min-height: 0;
@@ -1161,3 +1161,192 @@ svg :focus-visible {
   #compare .compare-source, #compare .compare-limits { font-size: 10px; margin: 2px 0 0; }
 }
 
+
+/* Climate snapshot: readable values, not decorative fake buttons. */
+.climate-snapshot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.climate-stat { --stat-accent: #c5dce9; --stat-bg: #1d2d3b; background: var(--stat-bg); border: 1px solid #40566a; border-inline-start: 3px solid var(--stat-accent); border-radius: 7px; padding: 7px 9px; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.climate-stat--warm { --stat-accent: #ffb58e; --stat-bg: #302a2a; }
+.climate-stat--hot { --stat-accent: #ff9d82; --stat-bg: #35292b; }
+.climate-stat--cool { --stat-accent: #9cdef2; --stat-bg: #1a303f; }
+.climate-stat--rain { --stat-accent: #8edbd5; --stat-bg: #19343a; }
+.climate-stat-label { color: #d1dfeb; font-size: 11px; overflow-wrap: anywhere; }
+.detail .climate-stat .climate-stat-value { color: var(--stat-accent); font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: normal; }
+.climate-stat-date, .climate-stat-delta { font-size: 11px; color: #c4d6e2; overflow-wrap: anywhere; }
+.climate-snapshot-note { font-size: 11px; line-height: 1.35; color: #c4d6e2; margin: 4px 0 0; }
+.climate-extreme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.climate-extreme-stat { min-width: 0; background: #1f3444; border: 1px solid #425868; border-radius: 6px; padding: 5px 6px; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.climate-extreme-stat > span:first-child { color: #d1dfeb; font-size: 11px; }
+.detail .climate-extreme-stat .value { color: #ffc1a0; font-size: 15px; white-space: normal; font-variant-numeric: tabular-nums; }
+#location-card .climate-snapshot, #location-card .climate-snapshot-note { grid-column: 1 / -1; }
+@media (min-width: 1101px) and (max-height: 820px) {
+  .climate-stat { padding: 4px 7px; gap: 1px; }
+  .detail .climate-stat .climate-stat-value { font-size: 17px; }
+  .climate-extreme-stat { padding: 3px 5px; }
+  .detail .climate-extreme-stat .value { font-size: 13px; }
+}
+
+/* Final visual polish: restrained dark surfaces, accessible controls, real data. */
+:root {
+  --surface: #151f2d;
+  --surface-raised: #1b2939;
+  --line: #3a4c60;
+  --accent: #9cdef2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0c1420;
+  color-scheme: dark;
+}
+body { background: #0c1420; }
+header { background: #101a28; border-color: #2e4053; gap: 12px; padding-inline: 20px; }
+header .brand-home img { border-radius: 6px; }
+.site-nav button, .nav-toggle, .map-heading button,
+#compare button, .daily-range-buttons button {
+  background: #203447; border: 1px solid #496579; border-radius: 9px;
+  color: #edf5fb; font-weight: 600; box-shadow: none;
+}
+.site-nav button:hover, .nav-toggle:hover, .map-heading button:hover,
+#compare button:hover, .daily-range-buttons button:hover { background: #2d4b60; border-color: #9cdef2; transform: none; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+.dashboard-heading {
+  padding: 12px 20px 10px;
+  background: linear-gradient(90deg, rgba(12,23,36,.94), rgba(12,23,36,.72)), url("/static/BG.jpg") center 48% / cover;
+  background-color: #101a28;
+  border-bottom: 1px solid #344556;
+}
+.dashboard-heading h1 { font-size: clamp(1.35rem, 2vw, 1.9rem); letter-spacing: -.045em; font-weight: 730; }
+.dashboard-heading p { font-size: 12px; color: #d1dfe9; }
+.control-strip { background: #101a28; gap: 10px; border-color: #2e4053; }
+.control-strip label, #compare label { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.control-strip select, #compare select, #history-metric, .daily-temperatures input[type="date"] {
+  background: #1a2939; color: #f2f7fb; border: 1px solid #4b6074; border-radius: 9px;
+}
+.control-strip select:hover, #compare select:hover, #history-metric:hover { border-color: #9cdef2; }
+.side-nav { background: #101a28; border-color: #2e4053; padding: 12px 10px; }
+.side-nav button, .tab-bar button { background: transparent; border-color: transparent; border-radius: 9px; color: #c5d5e3; }
+.side-nav button:hover, .tab-bar button:hover { background: #24384b; border-color: #4b6378; }
+.side-nav button.active, .tab-bar button.active { background: #9cdef2; color: #102a3b; border-color: #9cdef2; }
+.tab-bar { background: #101a28; border-radius: 10px; }
+.panel { background: var(--surface); border-color: var(--line); border-radius: 13px; box-shadow: none; }
+.panel h2 { letter-spacing: -.025em; font-weight: 700; }
+.intro { background: linear-gradient(90deg,rgba(12,23,36,.87),rgba(12,23,36,.65)), url("/static/BG.jpg") center 47% / cover; border: 1px solid #425466; border-radius: 13px; }
+.intro > * { animation: none; }
+.intro-tiles { gap: 8px; }
+.intro-tile { background: #162b3b; border-color: #4a6072; border-radius: 10px; box-shadow: none; padding: 10px 12px; gap: 2px; }
+.intro-tile:nth-child(1), .intro-tile:nth-child(4) { border-left: 3px solid #ffb58e; }
+.intro-tile:nth-child(2) { border-left: 3px solid #9cdef2; }
+.intro-tile:nth-child(3) { border-left: 3px solid #8edbd5; }
+.intro-tile-label { font-size: 10px; font-weight: 650; letter-spacing: .08em; color: #c9dce7; }
+.intro-tile-value { font-size: 22px; letter-spacing: -.035em; }
+.intro-tile-place { font-size: 12px; font-weight: 600; }
+.intro-tile-about { font-size: 11px; }
+.highlights>div, .heat-band, .state-summary-item { background: #1b2a3b; border-color: #465b70; border-radius: 9px; }
+.state-summary-item:hover, .state-location-tag:hover { background: #284052; }
+#national-map { border-radius: 11px; }
+.climate-stat, .climate-extreme-stat { border-radius: 10px; }
+#monthly-heat-chart { border-radius: 10px; }
+.footnote { background: #101a28; }
+@media (min-width:1101px) {
+  .app-shell { grid-template-columns: 152px minmax(0,1fr); }
+  .dashboard-heading { padding: 6px 16px; }
+  .dashboard-heading h1 { font-size: 22px; }
+  #panel-overview { grid-template-rows: auto auto minmax(0,1fr); grid-template-columns: minmax(0,1fr) minmax(335px, 36%); gap: 8px; }
+  #panel-overview > .intro { padding: 6px 9px; margin: 0; min-width: 0; }
+  #panel-overview > .intro > p { display: none; }
+  #panel-overview .intro-tiles { margin: 0; }
+  #panel-overview .intro-tile { padding: 5px 9px; gap: 1px; }
+  #panel-overview .intro-tile-value { font-size: 19px; line-height: 1.15; }
+  #panel-overview .intro-tile-about { display: none; }
+  #panel-overview > .layout > .map-panel { grid-row: 2 / span 2; }
+  #panel-overview > .layout > aside { grid-row: 2; }
+  #panel-overview > #location-card { grid-row: 3; }
+}
+@media (max-width: 740px) {
+  .dashboard-heading { padding-inline: 16px; }
+  .intro-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .intro-tile { padding: 9px; }
+  .intro-tile-value { font-size: 19px; }
+}
+@media (max-width: 360px) {
+  .intro-tiles { grid-template-columns: 1fr; }
+}
+
+/* Phone layout: use the same accessible tabs as desktop, anchored within thumb reach. */
+.tab-bar button svg { display: none; width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: none; border: 0; border-radius: 0; }
+@media (max-width: 740px) {
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  header { padding: 8px 14px; gap: 8px; }
+  header .brand-home img { height: 46px; }
+  .nav-toggle { min-height: 44px; padding: 8px 14px; }
+  #dataset-info { font-size: 11px; line-height: 1.4; }
+  .dashboard-heading { padding: 13px 14px; gap: 4px; }
+  .dashboard-heading h1 { font-size: clamp(21px,6vw,27px); line-height: 1.12; }
+  .dashboard-heading p { font-size: 12px; line-height: 1.4; }
+  .control-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 12px; }
+  .control-strip .control { min-width: 0; }
+  .control-strip label { font-size: 12px; line-height: 1.25; min-height: 15px; }
+  .control-strip select { min-height: 44px; font-size: 16px; padding: 8px; text-overflow: ellipsis; }
+  .tab-bar { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; margin: 0; padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)); border: 0; border-top: 1px solid #465b70; border-radius: 0; gap: 6px; background: #101a28; box-shadow: 0 -8px 24px #0004; }
+  .tab-bar button { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 52px; font-size: 12px; line-height: 1.2; padding: 5px 2px; text-align: center; }
+  .tab-bar button svg { display: block; }
+  main { padding: 10px 10px 16px; max-width: 100%; }
+  #panel-overview:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+  #panel-overview > .intro { margin: 0; padding: 10px; }
+  .intro > .eyebrow { margin: 0 0 4px; }
+  .intro > p:not(.eyebrow) { font-size: 12px; margin: 4px 0 8px; }
+  .intro-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin: 0; }
+  .intro-tile { min-height: 70px; padding: 7px 8px; gap: 2px; }
+  .intro-tile-value { font-size: 20px; }
+  .intro-tile-about { display: none; }
+  .intro-tile-place { font-size: 12px; }
+  #panel-overview > .layout { display: contents; }
+  #panel-overview > .layout > aside { order: 3; }
+  #panel-overview > .layout > .map-panel { order: 1; }
+  #panel-overview > #location-card { order: 2; margin: 0; }
+  .panel { min-width: 0; padding: 12px; }
+  .map-heading { align-items: flex-start; gap: 5px; }
+  .map-heading h2 { font-size: 16px; }
+  #status { font-size: 11px; text-align: right; }
+  .map-hint { line-height: 1.35; }
+  #national-map { width: 100%; max-width: none; }
+  .heat-band { padding: 5px 8px; }
+  .heat-annotations { gap: 4px; }
+  .state-summary { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+  .state-summary-item { flex-direction: column; justify-content: center; padding: 5px 2px; min-height: 44px; }
+  .state-summary-item span { font-size: 12px; }
+  .map-footer { gap: 5px; }
+  .map-footer .legend { gap: 6px; }
+  .gradient { width: clamp(70px,25vw,130px); }
+  .map-footer .note { font-size: 11px; flex-basis: 100%; }
+  .monthly-heat-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #location-card > summary { font-size: 15px; }
+  #location-card > p { font-size: 12px; margin: 0 0 8px; }
+  .climate-stat { padding: 9px; }
+  .detail .climate-stat .climate-stat-value { font-size: 22px; }
+  .climate-stat-label { font-size: 12px; }
+  .climate-stat-delta, .climate-stat-date { font-size: 12px; }
+  .climate-extreme-grid { gap: 5px; }
+  .detail .climate-extreme-stat .value { font-size: 16px; }
+  .highlights { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .highlights > div { min-width: 0; overflow-wrap: anywhere; }
+  #panel-historical:not([hidden]), #panel-compare:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+  #panel-historical > .panel, #panel-compare > .panel { margin: 0; min-width: 0; }
+  #history-metric, #compare-3, .daily-temperatures input[type="date"] { min-height: 44px; font-size: 16px; }
+  .daily-temperatures .history-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .daily-temperatures .history-controls > div { min-width: 0; }
+  .daily-temperatures .history-controls > div:last-child { grid-column: 1/-1; }
+  .daily-temperatures input[type="date"] { width: 100%; padding-inline: 5px; }
+  .daily-range-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 5px; }
+  .daily-range-buttons button { min-height: 44px; padding: 5px 3px; }
+  #daily-chart { height: 300px; }
+  .compare-table, #history-table, #seasons-table, #seasons-years { max-width: 100%; }
+  .footnote { margin: 10px 0 0; padding: 10px 12px; }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  main { padding: 12px; }
+  .control-strip { padding: 12px; }
+  .tab-bar { margin-inline: 12px; padding-inline: 6px; }
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .layout > .map-panel { order: -1; }
+  #national-map { max-width: 100%; }
+  .highlights { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

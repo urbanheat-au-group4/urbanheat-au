@@ -107,6 +107,7 @@
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       show(button.getAttribute('data-tab-button'));
+      if (window.matchMedia('(max-width: 740px)').matches) window.scrollTo(0, 0);
     });
   });
 

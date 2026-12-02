@@ -350,42 +350,79 @@ function updateDetail() {
   const period = document.createElement('p');
   period.className = 'detail-period';
   period.textContent = 'Data period: ' + (dataPeriod || 'Dates not listed');
-  detail.append(period); 
-  const extra = [
-    ['hottest_day_c', 'Hottest modelled day'],
-    ['hottest_10_percent_mean_c', 'Average of hottest 10% of days'],
-    ['hottest_25_percent_mean_c', 'Average of hottest 25% of days'],
-    ['hottest_50_percent_mean_c', 'Average of hottest 50% of days']
+  detail.append(period);
+
+  const baseline = selectionStore?.getState().baseline;
+  const comparison = window.UrbanHeatMetrics.compareRows(point, baseline);
+  const grid = document.createElement('div');
+  grid.className = 'climate-snapshot';
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Climate snapshot');
+  const items = [
+    ['annual_mean_c', 'neutral'],
+    ['annual_average_max_c', 'warm'],
+    ['annual_average_min_c', 'cool'],
+    ['average_annual_rainfall_mm', 'rain'],
+    ['average_days_at_least_35c', 'warm'],
+    ['hottest_day_c', 'hot']
   ];
-  const extremes = document.createElement('section');
-  extremes.className = 'extreme-detail';
-  const extremeTitle = document.createElement('h3');
-  extremeTitle.textContent = 'How hot does it get?';
-  extremes.append(extremeTitle);
-  for (const [key, label] of extra) {
-    const row = document.createElement('div');
-    row.textContent = label + ': ';
+  for (const [key, tone] of items) {
+    const card = document.createElement('div');
+    card.className = 'climate-stat climate-stat--' + tone;
+    card.dataset.metric = key;
+    const label = document.createElement('span');
+    label.className = 'climate-stat-label';
+    label.textContent = FIELDS[key] + ':';
     const value = document.createElement('span');
-    value.className = 'value';
-    value.textContent = Number.isFinite(point[key]) ?
-      point[key].toFixed(1) + ' °C' : 'No data';
+    value.className = 'value climate-stat-value';
+    value.textContent = labels.format(point[key], key);
+    card.append(label, value);
     if (key === 'hottest_day_c' && Number.isFinite(point[key]) &&
         /^\d{4}-\d{2}-\d{2}$/.test(point.hottest_day_date || '')) {
-      value.textContent += ' (' + point.hottest_day_date + ')';
+      const date = document.createElement('span');
+      date.className = 'climate-stat-date';
+      date.textContent = '(' + point.hottest_day_date + ')';
+      card.append(date);
     }
-    row.append(value);
-    extremes.append(row);
+    if (baseline) {
+      const row = comparison.rows.find(item => item.key === key);
+      const delta = document.createElement('span');
+      delta.className = 'climate-stat-delta';
+      delta.textContent = row.differenceText;
+      card.append(delta);
+    }
+    grid.append(card);
   }
-  detail.append(extremes);
-  for (const [key, name] of Object.entries(FIELDS)) {
-    if (key === 'hottest_day_c' || key.startsWith('hottest_')) continue;
+  detail.append(grid);
+  const note = document.createElement('p');
+  note.className = 'climate-snapshot-note';
+  note.textContent = baseline
+    ? 'Differences vs ' + baseline.name + '. ' + comparison.notes.join(' ')
+    : 'Select a comparison baseline above to see differences.';
+  detail.append(note);
+
+  const extremes = document.createElement('section');
+  extremes.className = 'extreme-detail climate-extremes';
+  const extremeTitle = document.createElement('h3');
+  extremeTitle.textContent = 'Average of hottest days';
+  extremes.append(extremeTitle);
+  const heatGrid = document.createElement('div');
+  heatGrid.className = 'climate-extreme-grid';
+  for (const percent of [10, 25, 50]) {
+    const key = 'hottest_' + percent + '_percent_mean_c';
     const row = document.createElement('div');
-    row.textContent = name + ': ';
+    row.className = 'climate-extreme-stat';
+    row.dataset.metric = key;
+    const label = document.createElement('span');
+    label.textContent = 'Hottest ' + percent + '%';
     const value = document.createElement('span');
     value.className = 'value';
     value.textContent = labels.format(point[key], key);
-    row.append(value); detail.append(row);
+    row.append(label, value);
+    heatGrid.append(row);
   }
+  extremes.append(heatGrid);
+  detail.append(extremes);
 }
 function updateBands() {
   const panel = document.getElementById('heat-annotations');
@@ -531,8 +568,12 @@ async function load() {
       const mapChanged = current.stateCode !== previous.stateCode ||
         current.cityId !== previous.cityId || current.metric !== previous.metric;
       if (current.stateCode !== previous.stateCode) focusLocations = false;
+      const baselineChanged = current.baselineId !== previous.baselineId;
       previous = current;
-      if (!mapChanged) return;
+      if (!mapChanged) {
+        if (baselineChanged) updateDetail();
+        return;
+      }
       selected = current.cityId;
       state.value = current.stateCode;
       metric.value = current.metric;
