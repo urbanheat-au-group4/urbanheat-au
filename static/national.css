@@ -1268,3 +1268,85 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 @media (max-width: 360px) {
   .intro-tiles { grid-template-columns: 1fr; }
 }
+
+/* Phone layout: use the same accessible tabs as desktop, anchored within thumb reach. */
+.tab-bar button svg { display: none; width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: none; border: 0; border-radius: 0; }
+@media (max-width: 740px) {
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  header { padding: 8px 14px; gap: 8px; }
+  header .brand-home img { height: 46px; }
+  .nav-toggle { min-height: 44px; padding: 8px 14px; }
+  #dataset-info { font-size: 11px; line-height: 1.4; }
+  .dashboard-heading { padding: 13px 14px; gap: 4px; }
+  .dashboard-heading h1 { font-size: clamp(21px,6vw,27px); line-height: 1.12; }
+  .dashboard-heading p { font-size: 12px; line-height: 1.4; }
+  .control-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 12px; }
+  .control-strip .control { min-width: 0; }
+  .control-strip label { font-size: 12px; line-height: 1.25; min-height: 15px; }
+  .control-strip select { min-height: 44px; font-size: 16px; padding: 8px; text-overflow: ellipsis; }
+  .tab-bar { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; margin: 0; padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)); border: 0; border-top: 1px solid #465b70; border-radius: 0; gap: 6px; background: #101a28; box-shadow: 0 -8px 24px #0004; }
+  .tab-bar button { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 52px; font-size: 12px; line-height: 1.2; padding: 5px 2px; text-align: center; }
+  .tab-bar button svg { display: block; }
+  main { padding: 10px 10px 16px; max-width: 100%; }
+  #panel-overview:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+  #panel-overview > .intro { margin: 0; padding: 10px; }
+  .intro > .eyebrow { margin: 0 0 4px; }
+  .intro > p:not(.eyebrow) { font-size: 12px; margin: 4px 0 8px; }
+  .intro-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin: 0; }
+  .intro-tile { min-height: 70px; padding: 7px 8px; gap: 2px; }
+  .intro-tile-value { font-size: 20px; }
+  .intro-tile-about { display: none; }
+  .intro-tile-place { font-size: 12px; }
+  #panel-overview > .layout { display: contents; }
+  #panel-overview > .layout > aside { order: 3; }
+  #panel-overview > .layout > .map-panel { order: 1; }
+  #panel-overview > #location-card { order: 2; margin: 0; }
+  .panel { min-width: 0; padding: 12px; }
+  .map-heading { align-items: flex-start; gap: 5px; }
+  .map-heading h2 { font-size: 16px; }
+  #status { font-size: 11px; text-align: right; }
+  .map-hint { line-height: 1.35; }
+  #national-map { width: 100%; max-width: none; }
+  .heat-band { padding: 5px 8px; }
+  .heat-annotations { gap: 4px; }
+  .state-summary { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+  .state-summary-item { flex-direction: column; justify-content: center; padding: 5px 2px; min-height: 44px; }
+  .state-summary-item span { font-size: 12px; }
+  .map-footer { gap: 5px; }
+  .map-footer .legend { gap: 6px; }
+  .gradient { width: clamp(70px,25vw,130px); }
+  .map-footer .note { font-size: 11px; flex-basis: 100%; }
+  .monthly-heat-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #location-card > summary { font-size: 15px; }
+  #location-card > p { font-size: 12px; margin: 0 0 8px; }
+  .climate-stat { padding: 9px; }
+  .detail .climate-stat .climate-stat-value { font-size: 22px; }
+  .climate-stat-label { font-size: 12px; }
+  .climate-stat-delta, .climate-stat-date { font-size: 12px; }
+  .climate-extreme-grid { gap: 5px; }
+  .detail .climate-extreme-stat .value { font-size: 16px; }
+  .highlights { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .highlights > div { min-width: 0; overflow-wrap: anywhere; }
+  #panel-historical:not([hidden]), #panel-compare:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+  #panel-historical > .panel, #panel-compare > .panel { margin: 0; min-width: 0; }
+  #history-metric, #compare-3, .daily-temperatures input[type="date"] { min-height: 44px; font-size: 16px; }
+  .daily-temperatures .history-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .daily-temperatures .history-controls > div { min-width: 0; }
+  .daily-temperatures .history-controls > div:last-child { grid-column: 1/-1; }
+  .daily-temperatures input[type="date"] { width: 100%; padding-inline: 5px; }
+  .daily-range-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 5px; }
+  .daily-range-buttons button { min-height: 44px; padding: 5px 3px; }
+  #daily-chart { height: 300px; }
+  .compare-table, #history-table, #seasons-table, #seasons-years { max-width: 100%; }
+  .footnote { margin: 10px 0 0; padding: 10px 12px; }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  main { padding: 12px; }
+  .control-strip { padding: 12px; }
+  .tab-bar { margin-inline: 12px; padding-inline: 6px; }
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .layout > .map-panel { order: -1; }
+  #national-map { max-width: 100%; }
+  .highlights { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -185,6 +185,23 @@ async function main() {
       for (const tab of TABS) {
         await openTab(page, tab);
         await page.waitForTimeout(400);
+        if (width <= 740) {
+          const bar = page.locator('.tab-bar');
+          const dimensions = await bar.evaluate(el => ({
+            position: getComputedStyle(el).position,
+            bottom: el.getBoundingClientRect().bottom,
+            viewport: innerHeight
+          }));
+          assert.equal(dimensions.position, 'fixed');
+          assert.ok(Math.abs(dimensions.bottom - dimensions.viewport) <= 2, 'Phone navigation must stay at viewport bottom');
+          for (const button of await bar.locator('button').all()) {
+            assert.ok((await button.boundingBox()).height >= 44, 'Phone tab target must be at least 44px');
+          }
+          if (tab === 'overview') {
+            assert.equal(await page.locator('.climate-stat').count(), 6);
+            assert.ok(await page.locator('#national-map').isVisible());
+          }
+        }
         const gap = await overflow(page);
         assert.ok(gap.sideways <= 2, `${name} ${tab}: sideways overflow of ${gap.sideways}px`);
         await page.screenshot({ path: path.join(ARTIFACTS, `${tab}-${name}.png`), fullPage: true });
