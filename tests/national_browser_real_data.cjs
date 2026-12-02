@@ -23,6 +23,10 @@ async function checkViews(page) {
   const screenshots = path.join(ROOT, 'artifacts', 'national-map');
   fs.mkdirSync(screenshots, {recursive: true});
   // These locations exercise readings that were missing from an earlier Pages release.
+  await page.locator('#tab-overview').click();
+  await page.locator('.intro-tile').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('.intro-tile').count(), 4);
+  assert.ok(await page.locator('#intro-tiles').isVisible(), 'National highlights should be visible on desktop');
   await page.locator('#place').selectOption('tas-launceston');
   await page.locator('#baseline').selectOption('nt-timber-creek');
   assert.equal(await page.locator('#detail .climate-stat').count(), 6);
