@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import historical_weather as hist
+import storage
 import server
 
 
@@ -107,7 +108,7 @@ class AtomicSnapshotTests(unittest.TestCase):
             original = Path(directory) / "national_data.json"
             original.write_text('{"source":"previous valid snapshot"}', encoding="utf-8")
             previous = original.read_bytes()
-            with patch.object(hist.os, "replace", side_effect=OSError("disk failure")):
+            with patch.object(storage.os, "replace", side_effect=OSError("disk failure")):
                 with self.assertRaises(OSError):
                     hist.save_atomic(original, {"source": "new snapshot"})
             self.assertEqual(original.read_bytes(), previous)

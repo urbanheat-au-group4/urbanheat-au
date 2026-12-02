@@ -2,7 +2,6 @@
 import json
 import math
 import os
-import tempfile
 import time
 import random
 from email.utils import parsedate_to_datetime
@@ -14,6 +13,7 @@ from urllib.request import urlopen
 
 import weather
 from location_catalogue import load_catalogue
+from storage import save_atomic
 
 ROOT = Path(__file__).resolve().parent
 CATALOGUE = ROOT / "locations.json"
@@ -128,22 +128,6 @@ def validate(payload, location, timezone_name="Australia/Melbourne"):
             "latitude": location["latitude"], "longitude": location["longitude"],
             "missing_values": missing, "days": result}
 
-
-def save_atomic(output, dataset):
-    """Keep the previous valid dataset if saving fails."""
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=output.parent,
-                                         prefix=".history-", suffix=".tmp", delete=False) as file:
-            temporary = Path(file.name)
-            json.dump(dataset, file, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(temporary, output)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
 
 
 def main():

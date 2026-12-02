@@ -11,6 +11,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 import weather
+import storage
 
 
 def valid_api_response():
@@ -151,7 +152,7 @@ class TestSavedRefresh(unittest.TestCase):
                 output = Path(root) / "weather_data.json"
                 previous = b'{"last": "successful snapshot"}\n'
                 output.write_bytes(previous)
-                with patch.object(weather, "OUTPUT_FILE", output), patch.object(weather, "get_weather", return_value=valid_api_response()), patch.object(weather, "get_environment", side_effect=URLError("optional data unavailable")), patch.object(weather.os, operation, side_effect=OSError("disk unavailable")), patch("builtins.print") as log:
+                with patch.object(weather, "OUTPUT_FILE", output), patch.object(weather, "get_weather", return_value=valid_api_response()), patch.object(weather, "get_environment", side_effect=URLError("optional data unavailable")), patch.object(storage.os, operation, side_effect=OSError("disk unavailable")), patch("builtins.print") as log:
                     self.assertEqual(weather.main(), 1)
                 self.assertEqual(output.read_bytes(), previous)
                 self.assertEqual(list(Path(root).iterdir()), [output])
