@@ -1,5 +1,8 @@
 # UrbanHeat AU | Simple code review
 
+> Historical development record. The retired prototype frontend and unused view model can be inspected at [the pre-retirement revision](https://github.com/urbanheat-au-group4/urbanheat-au/tree/4ccb7ce55e1579608a6e502b38a077e3ad199e15). This document describes earlier work, not the current runtime architecture.
+
+
 **Reviewed:** 25 November 2026  
 **Goal:** Make the project easier to understand and explain at first-year level.
 

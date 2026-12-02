@@ -1259,12 +1259,6 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   #panel-overview > .layout > aside { grid-row: 2; }
   #panel-overview > #location-card { grid-row: 3; }
 }
-@media (max-width: 740px) {
-  .dashboard-heading { padding-inline: 16px; }
-  .intro-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .intro-tile { padding: 9px; }
-  .intro-tile-value { font-size: 19px; }
-}
 @media (max-width: 360px) {
   .intro-tiles { grid-template-columns: 1fr; }
 }
