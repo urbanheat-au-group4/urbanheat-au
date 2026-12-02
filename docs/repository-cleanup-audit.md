@@ -30,3 +30,11 @@ Reviewed main at `5855949a145f806ccddb139506a95febc9484b72`.
 - Removed seven assessment-specific files and their build, test and documentation links. Kept the UHA-50 factual browser verification summary in the Sprint 4 evidence supplement.
 - History, seasons and daily exporters use one validated snapshot reader. Existing cache validation, per-export completeness rules, calculation functions and output schemas remain unchanged. This is source consolidation, not a single-pass performance optimisation.
 - No tracked climate export data changed. Full raw-cache comparison is still required for future calculation or pipeline redesigns.
+
+## Third cleanup: lean production repository
+
+- Removed the separately built documentation website and its tooling. Technical Markdown and Jira-linked evidence remain. Pages deploys only the dashboard; the application documentation link points to the repository README.
+- Retired the original Melbourne frontend assets/downloader files and the unused dashboard view model. The national dashboard did not load or package them. Removed tests specific to retired code, retaining the active national regression and accessibility suite and syntax checks for every remaining JavaScript asset. Historical source and tests are available at [the pre-retirement revision](https://github.com/urbanheat-au-group4/urbanheat-au/tree/4ccb7ce55e1579608a6e502b38a077e3ad199e15).
+- The cache reader now returns the very rows it validates, avoiding a second disk read/JSON parse and the possibility of exporting a different snapshot from the validated one. No changes to validation conditions, climate formulas or published climate files. The optional legacy weather importer and refresh API remain supported.
+- Removed one mobile CSS block fully superseded by the later mobile rules. No broad CSS rewrite without visual regression evidence.
+- Full single-pass climate aggregation still requires raw-snapshot parity verification.

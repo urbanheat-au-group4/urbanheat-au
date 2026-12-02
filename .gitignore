@@ -53,5 +53,3 @@ test-results/
 # Generated daily temperature exports
 static/daily/
 
-# Generated documentation
-_docs/

@@ -61,10 +61,10 @@ def snapshot_payload(place, data):
     }
 
 
-def valid_cached(path, place):
-    """Check saved weather data before reusing it."""
+def read_valid_days(path, place):
+    """Read and validate a snapshot once; return its daily rows or None."""
     if not path.is_file():
-        return False
+        return None
     try:
         obj = json.loads(path.read_text(encoding="utf-8"))
         series = obj["data"]
@@ -80,34 +80,33 @@ def valid_cached(path, place):
                 or series.get("latitude") != place["latitude"]
                 or series.get("longitude") != place["longitude"]
                 or not isinstance(days, list) or len(days) != count):
-            return False
+            return None
         missing = 0
         for index, row in enumerate(days):
             if not isinstance(row, dict) or row.get("date") != (
                 hist.START + timedelta(days=index)
             ).isoformat():
-                return False
+                return None
             for field in hist.FIELDS:
                 value = row.get(field)
                 if value is None:
                     missing += 1
                 elif type(value) not in (int, float) or not math.isfinite(value):
-                    return False
+                    return None
                 elif field == "precipitation_sum" and value < 0:
-                    return False
+                    return None
             values = [row.get(k) for k in ("temperature_2m_min", "temperature_2m_mean", "temperature_2m_max")]
             if all(v is not None for v in values) and not values[0] <= values[1] <= values[2]:
-                return False
-        return series.get("missing_values") == missing
+                return None
+        return days if series.get("missing_values") == missing else None
     except (OSError, KeyError, TypeError, ValueError, IndexError, AttributeError):
-        return False
-
-
-def read_valid_days(path, place):
-    """Return the saved daily rows, or None if the cached snapshot is invalid."""
-    if not valid_cached(path, place):
         return None
-    return json.loads(path.read_text(encoding="utf-8"))["data"]["days"]
+
+
+
+def valid_cached(path, place):
+    """Check saved weather data before reusing it."""
+    return read_valid_days(path, place) is not None
 
 
 def process(catalogue, directory, group=GROUP_DEFAULT, fetch=None, delay=8.0, sleep=time.sleep, max_new=5):

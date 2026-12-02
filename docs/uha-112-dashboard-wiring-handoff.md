@@ -1,5 +1,8 @@
 # UHA-112 · Shared dashboard wiring for Dale
 
+> Historical development record. The retired prototype frontend and unused view model can be inspected at [the pre-retirement revision](https://github.com/urbanheat-au-group4/urbanheat-au/tree/4ccb7ce55e1579608a6e502b38a077e3ad199e15). This document describes earlier work, not the current runtime architecture.
+
+
 This is **non-UI preparation**. The live page, CSS and existing national map scripts have not been changed. Dale owns the visual implementation under UHA-112 and UHA-94.
 
 ## What is ready

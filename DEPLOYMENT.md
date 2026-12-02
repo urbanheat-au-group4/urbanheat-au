@@ -6,7 +6,7 @@ In Settings → Pages, choose GitHub Actions as the build source. The Deploy nat
 
 Site address: https://urbanheat-au-group4.github.io/urbanheat-au/
 
-The build checks the Python tests, downloads the real state boundaries and packages the national page. The national dashboard and the MkDocs documentation website are published. The documentation is built under `_site/docs/` after the dashboard build. Paths in the generated site work under the repository URL.
+The build checks the Python tests, downloads the real state boundaries and packages the national page. Only the national dashboard and its data are published. Paths in the generated site work under the repository URL.
 
 ## Climate data
 
@@ -24,4 +24,4 @@ The output is static HTML, CSS, JavaScript and data files. GitHub Pages does not
 
 ## Documentation
 
-The Markdown pages are in `docs_site/`, configured by `mkdocs.yml`. Run `python3 -m pip install -r requirements-docs.txt` then `python3 -m mkdocs serve` for a local documentation preview. The hosted documentation lives at https://urbanheat-au-group4.github.io/urbanheat-au/docs/.
+Technical documentation is maintained as ordinary Markdown in [README.md](README.md), [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md), and the Jira-linked evidence in `docs/`. No documentation-site build or extra Python dependencies are required.
