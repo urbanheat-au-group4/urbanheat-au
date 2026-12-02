@@ -2,7 +2,7 @@
 import json
 import math
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,6 +22,16 @@ def season(day):
     if month in (6, 7, 8):
         return ("winter", day.year)
     return ("spring", day.year)
+
+
+def season_period(name, year):
+    """Return inclusive start and end dates for an Australian season."""
+    if name == "summer":
+        start, next_season = date(year - 1, 12, 1), date(year, 3, 1)
+    else:
+        month = {"autumn": 3, "winter": 6, "spring": 9}[name]
+        start, next_season = date(year, month, 1), date(year, month + 3, 1)
+    return start, next_season - timedelta(days=1)
 
 
 def summarise(days, cold_night_below=5):
@@ -69,13 +79,8 @@ def summarise(days, cold_night_below=5):
 
     result_seasons = {}
     for (name, year), items in sorted(seasons.items(), key=lambda x: (x[0][1], x[0][0])):
-        if name == "summer":
-            start, end = date(year - 1, 12, 1), date(year, 3, 1)
-        else:
-            month = {"autumn": 3, "winter": 6, "spring": 9}[name]
-            start = date(year, month, 1)
-            end = date(year, month + 3, 1)
-        result_seasons[f"{year}-{name}"] = stats(items, (end - start).days)
+        start, end = season_period(name, year)
+        result_seasons[f"{year}-{name}"] = stats(items, (end - start).days + 1)
     return {"years": result_years, "seasons": result_seasons,
             "cold_night_threshold_c": cold_night_below}
 

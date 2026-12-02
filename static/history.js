@@ -9,11 +9,11 @@
   const METRICS = {
     annual_mean_c: {
       label: 'Annual mean temperature', short: 'Annual mean', daysKey: 'mean_days',
-      colour: '#b5441f', dash: '', shape: 'circle'
+      colour: '#ff956f', dash: '', shape: 'circle'
     },
     average_max_c: {
       label: 'Average daily maximum', short: 'Average daily maximum', daysKey: 'max_days',
-      colour: '#1b5f7c', dash: '8 5', shape: 'square'
+      colour: '#68c7f1', dash: '8 5', shape: 'square'
     }
   };
 
@@ -132,24 +132,24 @@
       const y = yOf(t);
       chart.append(s('line', {
         x1: margin.left, x2: width - margin.right, y1: y, y2: y,
-        stroke: t === low ? '#6b8594' : '#c3d2d8', 'stroke-width': 1
+        stroke: t === low ? '#8399ac' : '#344a5c', 'stroke-width': 1
       }));
       chart.append(s('text', {
-        x: margin.left - 8, y: y + 4, 'text-anchor': 'end', fill: '#33505f',
+        x: margin.left - 8, y: y + 4, 'text-anchor': 'end', fill: '#d2e1ed',
         'font-size': 12
       }, String(t)));
     }
     const midY = margin.top + innerH / 2;
     if (compact) {
-      chart.append(s('text', {x: 8, y: 12, fill: '#33505f', 'font-size': 12}, '°C'));
+      chart.append(s('text', {x: 8, y: 12, fill: '#d2e1ed', 'font-size': 12}, '°C'));
     } else {
       chart.append(s('text', {
-        x: 14, y: midY, 'text-anchor': 'middle', fill: '#33505f', 'font-size': 12,
+        x: 14, y: midY, 'text-anchor': 'middle', fill: '#d2e1ed', 'font-size': 12,
         transform: `rotate(-90 14 ${midY})`
       }, 'Temperature (°C)'));
       chart.append(s('text', {
         x: margin.left + innerW / 2, y: height - 10, 'text-anchor': 'middle',
-        fill: '#33505f', 'font-size': 12
+        fill: '#d2e1ed', 'font-size': 12
       }, 'Year'));
     }
 
@@ -159,12 +159,12 @@
       const partial = keys.some(key => number(row[key]) !== null && !isComplete(row, key));
       chart.append(s('text', {
         x: xOf(i), y: height - margin.bottom + (compact ? 16 : 20), 'text-anchor': 'middle',
-        fill: '#33505f', 'font-size': 12
+        fill: '#d2e1ed', 'font-size': 12
       }, row.year + (partial ? '*' : '')));
     });
 
 
-    // Lines and markers sit inside a clip. For the animation the clip starts at zero width and widens.     ← ADD (this whole block)
+    // Lines and markers sit inside a clip. For the animation the clip starts at zero width and widens.
     const revealWidth = width - margin.left + 10;
     const revealRect = s('rect', { x: margin.left - 10, y: 0, width: revealWidth, height: height });
     const clip = s('clipPath', { id: 'history-reveal' });
@@ -204,7 +204,7 @@
         const v = number(row[key]);
         if (v === null) return;
         const full = isComplete(row, key);
-        const look = { fill: full ? cfg.colour : '#ffffff', stroke: cfg.colour, 'stroke-width': 2.5 };
+        const look = { fill: full ? cfg.colour : '#101e2b', stroke: cfg.colour, 'stroke-width': 2.5 };
         const x = xOf(i), y = yOf(v);
         const marker = cfg.shape === 'circle'
           ? s('circle', Object.assign({ cx: x, cy: y, r: 5.5 }, look))

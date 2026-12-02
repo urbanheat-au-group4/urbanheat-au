@@ -49,3 +49,6 @@ static/australia_states.geojson
 artifacts/
 playwright-report/
 test-results/
+
+# Generated daily temperature exports
+static/daily/

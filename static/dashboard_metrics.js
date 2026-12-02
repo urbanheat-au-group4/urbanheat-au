@@ -1,5 +1,5 @@
 // Shared numeric presentation logic for Overview, Historical and Compare.
-// Accepts the EXISTING national_data.json rows. Never invents climate values.
+// Format the saved climate summaries without filling missing readings.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.UrbanHeatMetrics = factory();

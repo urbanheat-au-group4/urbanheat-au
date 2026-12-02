@@ -80,6 +80,12 @@ python3 run.py
 
 `run.py` rebuilds the saved map and chart data from your historical files, then starts the website. Choose a heat measure in **Map measure** and select a location. Open **Historical** for the monthly daytime highs chart. If historical files are missing or incomplete, `run.py` explains which data is missing.
 
+## Daily temperature highs and lows
+
+Open **Historical** and select a location. The daily chart shows original ERA5 daily maximum and minimum values. Choose any date range from 2015 to 2025; use the date inspector or table to read exact values. Enable the comparison checkbox to overlay the selected baseline. Missing values remain missing.
+
+`python3 run.py --check` generates the per-location files automatically. To refresh just the daily files, run `python3 daily_export.py`. For static hosting, generate them with `python3 daily_export.py --output data/pages-climate/daily` before building the site with `python3 build_site.py --climate-dir data/pages-climate`. Existing summary-only deployments will show a daily-data-unavailable message until those files are supplied.
+
 ## Hot weather and monthly daytime highs
 
 Select a location on the national map to see its hottest modelled day (with the date), and the average temperature of its hottest 10%, 25% and 50% of days.
