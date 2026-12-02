@@ -52,7 +52,7 @@ async function demo(which,gen){
     const d=live.contentDocument;
     d.getElementById('tab-overview').click();
     if(which==='national'){select(d,'state','ALL');select(d,'place','');select(d,'baseline','');select(d,'metric','annual_average_max_c');}
-    if(which==='extreme'){select(d,'place','melbourne-cbd');select(d,'state','ALL');select(d,'metric','hottest_day_c');}
+    if(which==='extreme'){select(d,'place','melbourne-cbd');select(d,'metric','hottest_day_c');}
     if(which==='compare'||which==='history'){
       select(d,'place','melbourne-cbd');select(d,'baseline','darwin');select(d,'metric','annual_average_max_c');
       d.getElementById('tab-'+(which==='compare'?'compare':'historical')).click();
