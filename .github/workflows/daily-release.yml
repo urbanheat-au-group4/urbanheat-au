@@ -1,0 +1,17 @@
+name: Daily release data
+on:
+  pull_request:
+    paths:
+      - 'data/pages-climate/daily/**'
+      - 'verify_daily_exports.py'
+      - 'scripts/publish_daily_release.sh'
+      - '.github/workflows/daily-release.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 verify_daily_exports.py
