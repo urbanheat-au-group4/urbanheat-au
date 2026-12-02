@@ -29,6 +29,8 @@ class BuildSiteTests(unittest.TestCase):
             with patch.object(build_site, "ROOT", root), patch.object(build_site, "OUT", site):
                 build_site.build()
 
+            self.assertFalse((site / "presentation.html").exists())
+            self.assertFalse((site / "static/presentation.html").exists())
             html = (site / "index.html").read_text()
             self.assertNotIn('"/static/', html)
             for asset in re.findall(r'(?:src|href)="(\./static/[^\"]+)"', html):

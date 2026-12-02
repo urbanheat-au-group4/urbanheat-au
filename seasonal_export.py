@@ -6,7 +6,6 @@ A season-year only counts toward a typical value when every day has a value
 for that measure. Missing values are never treated as zero.
 """
 import argparse
-import json
 from pathlib import Path
 
 import climate_statistics
@@ -68,11 +67,11 @@ def build(catalogue=hist.CATALOGUE, data_dir=Path("data/national")):
     rows, skipped = [], []
     for place in places:
         path = Path(data_dir) / "locations" / (place["id"] + ".json")
-        if not ingest.valid_cached(path, place):
+        days = ingest.read_valid_days(path, place)
+        if days is None:
             skipped.append(place["id"])
             continue
-        snapshot = json.loads(path.read_text(encoding="utf-8"))
-        stats = climate_statistics.summarise(snapshot["data"]["days"])
+        stats = climate_statistics.summarise(days)
         rows.append({"id": place["id"], "name": place["name"],
                      "state": place["state"],
                      "seasons": build_seasons(stats["seasons"])})

@@ -9,8 +9,7 @@
     "test:charts": "node tests/national_browser_charts.cjs",
     "test:a11y": "node tests/national_browser_accessibility.cjs",
     "test:real-data": "node tests/national_browser_real_data.cjs",
-    "test:dashboard": "node tests/national_browser_dashboard.cjs",
-    "present": "node scripts/present.cjs"
+    "test:dashboard": "node tests/national_browser_dashboard.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

@@ -13,7 +13,7 @@ UrbanHeat AU now opens directly to the Australian climate map. The public site h
 - GitHub Pages built and deployed from `main`. The live files matched the tested package.
 - All 139 Python tests, 48 JavaScript tests and the browser workflow passed on the released app. The browser compared real export values with all eight state views and checked unavailable data using a separate fixture.
 - Keyboard and reflow checks passed across the three tabs at five widths. We fixed disappearing focus, labels that differed from their accessible names and sideways scrolling at 320 px.
-- We rehearsed the demo in the browser using Launceston and Timber Creek. We checked the readings, charts, baseline swap and the message when the history file fails.
+- On 26 November 2026, the packaged build at `93d34b9` was checked in Chromium using Launceston and Timber Creek: 14 Tasmanian locations, five Launceston values, three historical charts, baseline swap, and graceful handling of an HTTP 503 on the history export. Browser results and screenshots remain linked below.
 
 ## Team contributions
 
@@ -27,4 +27,4 @@ Small, resumable weather requests helped us finish the data import after provide
 
 An independent screen-reader and usability session and final acceptance sign-off are still open. Location IDs and map behaviour passed the automated checks. The release audit checks dataset coverage and consistency. The measurements are modelled estimates, and state colours describe the sampled locations.
 
-[Live dashboard](https://urbanheat-au-group4.github.io/urbanheat-au/) · [Dale’s merged work](https://github.com/urbanheat-au-group4/urbanheat-au/pull/100) · [Browser evidence](https://github.com/urbanheat-au-group4/urbanheat-au/actions/runs/45637913010) · [Acceptance matrix](uha-46-acceptance-matrix.md) · [Rehearsed demo](uha-50-demonstration-plan.md)
+[Live dashboard](https://urbanheat-au-group4.github.io/urbanheat-au/) · [Dale’s merged work](https://github.com/urbanheat-au-group4/urbanheat-au/pull/100) · [Browser evidence](https://github.com/urbanheat-au-group4/urbanheat-au/actions/runs/45637913010) · [Acceptance matrix](uha-46-acceptance-matrix.md) · [UHA-50 verification record](https://urban-heatmap.atlassian.net/browse/UHA-50)

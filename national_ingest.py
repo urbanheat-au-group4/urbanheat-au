@@ -103,6 +103,13 @@ def valid_cached(path, place):
         return False
 
 
+def read_valid_days(path, place):
+    """Return the saved daily rows, or None if the cached snapshot is invalid."""
+    if not valid_cached(path, place):
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))["data"]["days"]
+
+
 def process(catalogue, directory, group=GROUP_DEFAULT, fetch=None, delay=8.0, sleep=time.sleep, max_new=5):
     """Process all locations independently, never discard a good older file."""
     places = load_catalogue(catalogue, group)
