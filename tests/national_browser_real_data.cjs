@@ -25,6 +25,14 @@ async function checkViews(page) {
   // These locations exercise readings that were missing from an earlier Pages release.
   await page.locator('#place').selectOption('tas-launceston');
   await page.locator('#baseline').selectOption('nt-timber-creek');
+  assert.equal(await page.locator('#detail .climate-stat').count(), 6);
+  assert.match(await page.locator('.climate-snapshot-note').innerText(), /Differences vs Timber Creek/);
+  assert.equal(await page.locator('#detail .climate-stat-delta').count(), 6);
+  const originalCity = await page.locator('#place').inputValue();
+  await page.locator('#baseline').selectOption('');
+  assert.equal(await page.locator('#place').inputValue(), originalCity);
+  assert.equal(await page.locator('#detail .climate-stat-delta').count(), 0);
+  await page.locator('#baseline').selectOption('nt-timber-creek');
   for (const [width, height] of [[1440, 900], [1366, 768]]) {
     await page.setViewportSize({width, height});
     await page.locator('#tab-overview').click();

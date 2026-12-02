@@ -1161,3 +1161,26 @@ svg :focus-visible {
   #compare .compare-source, #compare .compare-limits { font-size: 10px; margin: 2px 0 0; }
 }
 
+
+/* Climate snapshot: readable values, not decorative fake buttons. */
+.climate-snapshot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.climate-stat { --stat-accent: #c5dce9; --stat-bg: #1d2d3b; background: var(--stat-bg); border: 1px solid #40566a; border-inline-start: 3px solid var(--stat-accent); border-radius: 7px; padding: 7px 9px; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.climate-stat--warm { --stat-accent: #ffb58e; --stat-bg: #302a2a; }
+.climate-stat--hot { --stat-accent: #ff9d82; --stat-bg: #35292b; }
+.climate-stat--cool { --stat-accent: #9cdef2; --stat-bg: #1a303f; }
+.climate-stat--rain { --stat-accent: #8edbd5; --stat-bg: #19343a; }
+.climate-stat-label { color: #d1dfeb; font-size: 11px; overflow-wrap: anywhere; }
+.detail .climate-stat .climate-stat-value { color: var(--stat-accent); font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: normal; }
+.climate-stat-date, .climate-stat-delta { font-size: 11px; color: #c4d6e2; overflow-wrap: anywhere; }
+.climate-snapshot-note { font-size: 11px; line-height: 1.35; color: #c4d6e2; margin: 4px 0 0; }
+.climate-extreme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.climate-extreme-stat { min-width: 0; background: #1f3444; border: 1px solid #425868; border-radius: 6px; padding: 5px 6px; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.climate-extreme-stat > span:first-child { color: #d1dfeb; font-size: 11px; }
+.detail .climate-extreme-stat .value { color: #ffc1a0; font-size: 15px; white-space: normal; font-variant-numeric: tabular-nums; }
+#location-card .climate-snapshot, #location-card .climate-snapshot-note { grid-column: 1 / -1; }
+@media (min-width: 1101px) and (max-height: 820px) {
+  .climate-stat { padding: 4px 7px; gap: 1px; }
+  .detail .climate-stat .climate-stat-value { font-size: 17px; }
+  .climate-extreme-stat { padding: 3px 5px; }
+  .detail .climate-extreme-stat .value { font-size: 13px; }
+}
