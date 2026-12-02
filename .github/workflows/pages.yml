@@ -24,6 +24,10 @@ jobs:
         run: python fetch_national_boundaries.py
       - name: Build static site
         run: python build_site.py --climate-dir data/pages-climate
+      - name: Build documentation website
+        run: |
+          python -m pip install -r requirements-docs.txt
+          python -m mkdocs build --strict --site-dir _site/docs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
