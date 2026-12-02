@@ -1,15 +1,5 @@
-# Assessment presentation
+# UrbanHeat AU — Presentation guide
 
-8 minutes of presentation and live demonstration, followed by 4 minutes of Q&A. Open the browser deck at `presentation.html` on GitHub Pages, or `/static/presentation.html` when using `server.py`.
+The current, maintained **8-minute presentation + 4-minute Q&A** guide is in [docs_site/presentation.md](docs_site/presentation.md), also available on the [documentation website](https://urbanheat-au-group4.github.io/urbanheat-au/docs/presentation/).
 
-Next/Previous, arrow keys (when focus is outside the dashboard), Cues, Fullscreen and Start timer are built in. The deck automatically selects the relevant dashboard view. No timed auto-advance. If the live demo fails, use the manual dashboard link or discuss recorded values.
-
-Optional terminal-controlled Playwright driver:
-
-```bash
-npm install
-npx playwright install chromium
-npm run present
-```
-
-For local dashboard and presentation: `URBANHEAT_URL=http://127.0.0.1:8000/ npm run present`. Start the local server first. Enter advances, b goes back, r repeats and q closes. Override `URBANHEAT_PRESENTATION_URL` for a different deployment.
+This file is retained as a compatibility link for older references.
