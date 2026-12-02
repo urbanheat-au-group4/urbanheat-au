@@ -4,7 +4,6 @@ Run: python3 history_export.py --data-dir data/national
 Uses the saved snapshots only. No network requests. Missing values stay missing.
 """
 import argparse
-import json
 from pathlib import Path
 
 import climate_statistics
@@ -18,11 +17,11 @@ def build(catalogue=hist.CATALOGUE, data_dir=Path("data/national")):
     rows, skipped = [], []
     for place in places:
         path = Path(data_dir) / "locations" / (place["id"] + ".json")
-        if not ingest.valid_cached(path, place):
+        days = ingest.read_valid_days(path, place)
+        if days is None:
             skipped.append(place["id"])
             continue
-        snapshot = json.loads(path.read_text(encoding="utf-8"))
-        years = climate_statistics.summarise(snapshot["data"]["days"])["years"]
+        years = climate_statistics.summarise(days)["years"]
         rows.append({
             "id": place["id"], "name": place["name"], "state": place["state"],
             "years": [{

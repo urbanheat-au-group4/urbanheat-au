@@ -22,6 +22,5 @@ The application provides an interactive national map, temperature and rainfall s
 - [Technical design](architecture.md): follow the data from ingestion to display.
 - [Testing and release evidence](testing.md): inspect CI and known limitations.
 - [Project process](project.md): requirements, Agile, teamwork and documentation.
-- [Presentation guide](presentation.md): five-minute assessment demonstration.
 
 This is an educational project, not a live weather forecast or emergency heat-warning service.

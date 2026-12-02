@@ -71,7 +71,6 @@ The last two commands require the full raw snapshot cache. JavaScript and browse
 - [Sprint 4 report](https://urban-heatmap.atlassian.net/wiki/spaces/UHA/pages/13205506)
 - [Technical guide](TECHNICAL_GUIDE.md)
 - [Deployment](DEPLOYMENT.md)
-- [Assessment presentation guide](PRESENTATION_README.md)
 - [Final testing matrix](docs/uha-46-acceptance-matrix.md)
 
 ## Data sources

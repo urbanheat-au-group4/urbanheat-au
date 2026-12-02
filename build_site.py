@@ -55,7 +55,6 @@ def build(climate_dir=None):
     html = (ROOT / "static/national.html").read_text()
     html = html.replace('"/static/', '"./static/').replace('href="/"', 'href="./"')
     (OUT / "index.html").write_text(html)
-    shutil.copyfile(ROOT / "static/presentation.html", OUT / "presentation.html")
     (OUT / ".nojekyll").touch()
     print("Built _site. Missing historical exports remain unavailable.")
 

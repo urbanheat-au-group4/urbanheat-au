@@ -1,11 +1,10 @@
 """Export daily maximum and minimum temperatures for each location."""
 import argparse
-import json
 from pathlib import Path
 
 import historical_weather as hist
 from location_catalogue import load_catalogue
-from national_ingest import valid_cached
+from national_ingest import read_valid_days
 
 
 def export(data_dir, output, catalogue=hist.CATALOGUE):
@@ -16,10 +15,10 @@ def export(data_dir, output, catalogue=hist.CATALOGUE):
     for place in locations:
         path = Path(data_dir) / "locations" / (place["id"] + ".json")
         target = output / (place["id"] + ".json")
-        if not valid_cached(path, place):
+        days = read_valid_days(path, place)
+        if days is None:
             target.unlink(missing_ok=True)
             continue
-        days = json.loads(path.read_text(encoding="utf-8"))["data"]["days"]
         # Keep original values, including nulls, without averaging or rounding.
         payload = {
             "id": place["id"], "name": place["name"], "model": hist.MODEL,

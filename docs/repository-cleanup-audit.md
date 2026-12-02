@@ -5,7 +5,7 @@ Reviewed main at `5855949a145f806ccddb139506a95febc9484b72`.
 ## Implemented
 
 - Shared atomic JSON writer: historical and legacy weather importers now use the same implementation. Existing indent, encoding, newline, temporary prefixes, fsync, replacement and failure cleanup semantics remain covered by regression tests.
-- Consolidated obsolete five-minute presentation instructions into the maintained eight-minute + four-minute Q&A guide. Existing Markdown filenames remain as compatibility links.
+- Removed assessment-only materials, browser deck, driver and deck-specific tests in the subsequent cleanup. Retained technical documentation and historical release evidence.
 - No climate calculations, dataset exports, application routes, chart interfaces or public assets changed.
 
 ## Retained intentionally
@@ -24,3 +24,9 @@ Reviewed main at `5855949a145f806ccddb139506a95febc9484b72`.
 - The national stylesheet has accumulated base rules and desktop/mobile overrides. Review cascade and visual regression screenshots before removing or combining overlapping rules.
 - The raw snapshots are not present on the tracked branch; no full raw-cache parity claim is made. No committed export bytes changed.
 
+
+## Second cleanup
+
+- Removed seven assessment-specific files and their build, test and documentation links. Kept the UHA-50 factual browser verification summary in the Sprint 4 evidence supplement.
+- History, seasons and daily exporters use one validated snapshot reader. Existing cache validation, per-export completeness rules, calculation functions and output schemas remain unchanged. This is source consolidation, not a single-pass performance optimisation.
+- No tracked climate export data changed. Full raw-cache comparison is still required for future calculation or pipeline redesigns.

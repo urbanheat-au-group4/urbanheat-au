@@ -27,7 +27,7 @@ class DailyExportTests(unittest.TestCase):
             output.mkdir()
             (output / "missing.json").write_text("{}")
             with patch.object(daily_export, "load_catalogue", return_value=places):
-                with patch.object(daily_export, "valid_cached", side_effect=[True, False]):
+                with patch.object(daily_export, "read_valid_days", side_effect=[days, None]):
                     self.assertEqual(daily_export.export(root, output), 1)
             result = json.loads((output / "melbourne.json").read_text())
             self.assertEqual(result["days"], [
