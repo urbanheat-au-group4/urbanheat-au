@@ -1209,6 +1209,7 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .dashboard-heading {
   padding: 12px 20px 10px;
   background: linear-gradient(90deg, rgba(12,23,36,.94), rgba(12,23,36,.72)), url("/static/BG.jpg") center 48% / cover;
+  background-color: #101a28;
   border-bottom: 1px solid #344556;
 }
 .dashboard-heading h1 { font-size: clamp(1.35rem, 2vw, 1.9rem); letter-spacing: -.045em; font-weight: 730; }
