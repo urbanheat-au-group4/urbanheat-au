@@ -6,7 +6,7 @@ CST190 | Group 4 | Software Development Fundamentals
 
 UrbanHeat AU is an interactive historical climate dashboard for 112 selected locations in Australia's eight states and territories. It makes temperature and rainfall information easier to explore and compare using 2015–2025 ERA5 modelled data.
 
-**[Open the live dashboard](https://urbanheat-au-group4.github.io/urbanheat-au/)** · **[Project documentation](https://urbanheat-au-group4.github.io/urbanheat-au/docs/)**
+**[Open the live dashboard](https://urbanheat-au-group4.github.io/urbanheat-au/)** · **[Technical guide](TECHNICAL_GUIDE.md)**
 
 ## Features
 

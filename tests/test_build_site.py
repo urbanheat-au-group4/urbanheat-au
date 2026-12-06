@@ -31,6 +31,11 @@ class BuildSiteTests(unittest.TestCase):
 
             self.assertFalse((site / "presentation.html").exists())
             self.assertFalse((site / "static/presentation.html").exists())
+            self.assertFalse((site / "docs").exists())
+            for legacy in ("app.js", "style.css", "metro_context.geojson",
+                           "suburb_boundaries.geojson", "dashboard_view_model.js"):
+                self.assertFalse((static / legacy).exists(), legacy)
+                self.assertFalse((site / "static" / legacy).exists(), legacy)
             html = (site / "index.html").read_text()
             self.assertNotIn('"/static/', html)
             for asset in re.findall(r'(?:src|href)="(\./static/[^\"]+)"', html):
